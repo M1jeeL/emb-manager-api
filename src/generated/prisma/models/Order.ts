@@ -32,6 +32,8 @@ export type OrderAvgAggregateOutputType = {
   discount: runtime.Decimal | null
   total: runtime.Decimal | null
   paidAmount: runtime.Decimal | null
+  taxRate: runtime.Decimal | null
+  taxAmount: runtime.Decimal | null
 }
 
 export type OrderSumAggregateOutputType = {
@@ -40,6 +42,8 @@ export type OrderSumAggregateOutputType = {
   discount: runtime.Decimal | null
   total: runtime.Decimal | null
   paidAmount: runtime.Decimal | null
+  taxRate: runtime.Decimal | null
+  taxAmount: runtime.Decimal | null
 }
 
 export type OrderMinAggregateOutputType = {
@@ -56,6 +60,11 @@ export type OrderMinAggregateOutputType = {
   discount: runtime.Decimal | null
   total: runtime.Decimal | null
   paidAmount: runtime.Decimal | null
+  taxDocumentType: $Enums.TaxDocumentType | null
+  taxRate: runtime.Decimal | null
+  taxAmount: runtime.Decimal | null
+  taxDocumentNumber: string | null
+  taxDocumentIssuedAt: Date | null
   notes: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -75,6 +84,11 @@ export type OrderMaxAggregateOutputType = {
   discount: runtime.Decimal | null
   total: runtime.Decimal | null
   paidAmount: runtime.Decimal | null
+  taxDocumentType: $Enums.TaxDocumentType | null
+  taxRate: runtime.Decimal | null
+  taxAmount: runtime.Decimal | null
+  taxDocumentNumber: string | null
+  taxDocumentIssuedAt: Date | null
   notes: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -94,6 +108,11 @@ export type OrderCountAggregateOutputType = {
   discount: number
   total: number
   paidAmount: number
+  taxDocumentType: number
+  taxRate: number
+  taxAmount: number
+  taxDocumentNumber: number
+  taxDocumentIssuedAt: number
   notes: number
   createdAt: number
   updatedAt: number
@@ -107,6 +126,8 @@ export type OrderAvgAggregateInputType = {
   discount?: true
   total?: true
   paidAmount?: true
+  taxRate?: true
+  taxAmount?: true
 }
 
 export type OrderSumAggregateInputType = {
@@ -115,6 +136,8 @@ export type OrderSumAggregateInputType = {
   discount?: true
   total?: true
   paidAmount?: true
+  taxRate?: true
+  taxAmount?: true
 }
 
 export type OrderMinAggregateInputType = {
@@ -131,6 +154,11 @@ export type OrderMinAggregateInputType = {
   discount?: true
   total?: true
   paidAmount?: true
+  taxDocumentType?: true
+  taxRate?: true
+  taxAmount?: true
+  taxDocumentNumber?: true
+  taxDocumentIssuedAt?: true
   notes?: true
   createdAt?: true
   updatedAt?: true
@@ -150,6 +178,11 @@ export type OrderMaxAggregateInputType = {
   discount?: true
   total?: true
   paidAmount?: true
+  taxDocumentType?: true
+  taxRate?: true
+  taxAmount?: true
+  taxDocumentNumber?: true
+  taxDocumentIssuedAt?: true
   notes?: true
   createdAt?: true
   updatedAt?: true
@@ -169,6 +202,11 @@ export type OrderCountAggregateInputType = {
   discount?: true
   total?: true
   paidAmount?: true
+  taxDocumentType?: true
+  taxRate?: true
+  taxAmount?: true
+  taxDocumentNumber?: true
+  taxDocumentIssuedAt?: true
   notes?: true
   createdAt?: true
   updatedAt?: true
@@ -275,6 +313,11 @@ export type OrderGroupByOutputType = {
   discount: runtime.Decimal
   total: runtime.Decimal
   paidAmount: runtime.Decimal
+  taxDocumentType: $Enums.TaxDocumentType
+  taxRate: runtime.Decimal
+  taxAmount: runtime.Decimal
+  taxDocumentNumber: string | null
+  taxDocumentIssuedAt: Date | null
   notes: string | null
   createdAt: Date
   updatedAt: Date
@@ -317,6 +360,11 @@ export type OrderWhereInput = {
   discount?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFilter<"Order"> | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.StringNullableFilter<"Order"> | string | null
+  taxDocumentIssuedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   notes?: Prisma.StringNullableFilter<"Order"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
@@ -343,6 +391,11 @@ export type OrderOrderByWithRelationInput = {
   discount?: Prisma.SortOrder
   total?: Prisma.SortOrder
   paidAmount?: Prisma.SortOrder
+  taxDocumentType?: Prisma.SortOrder
+  taxRate?: Prisma.SortOrder
+  taxAmount?: Prisma.SortOrder
+  taxDocumentNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  taxDocumentIssuedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -373,6 +426,11 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   discount?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFilter<"Order"> | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.StringNullableFilter<"Order"> | string | null
+  taxDocumentIssuedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   notes?: Prisma.StringNullableFilter<"Order"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
@@ -399,6 +457,11 @@ export type OrderOrderByWithAggregationInput = {
   discount?: Prisma.SortOrder
   total?: Prisma.SortOrder
   paidAmount?: Prisma.SortOrder
+  taxDocumentType?: Prisma.SortOrder
+  taxRate?: Prisma.SortOrder
+  taxAmount?: Prisma.SortOrder
+  taxDocumentNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  taxDocumentIssuedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -426,6 +489,11 @@ export type OrderScalarWhereWithAggregatesInput = {
   discount?: Prisma.DecimalWithAggregatesFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalWithAggregatesFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalWithAggregatesFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeWithAggregatesFilter<"Order"> | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalWithAggregatesFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalWithAggregatesFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  taxDocumentIssuedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
@@ -443,6 +511,11 @@ export type OrderCreateInput = {
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: $Enums.TaxDocumentType
+  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: string | null
+  taxDocumentIssuedAt?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -469,6 +542,11 @@ export type OrderUncheckedCreateInput = {
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: $Enums.TaxDocumentType
+  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: string | null
+  taxDocumentIssuedAt?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -491,6 +569,11 @@ export type OrderUpdateInput = {
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFieldUpdateOperationsInput | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxDocumentIssuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -517,6 +600,11 @@ export type OrderUncheckedUpdateInput = {
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFieldUpdateOperationsInput | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxDocumentIssuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -541,6 +629,11 @@ export type OrderCreateManyInput = {
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: $Enums.TaxDocumentType
+  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: string | null
+  taxDocumentIssuedAt?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -558,6 +651,11 @@ export type OrderUpdateManyMutationInput = {
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFieldUpdateOperationsInput | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxDocumentIssuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -577,6 +675,11 @@ export type OrderUncheckedUpdateManyInput = {
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFieldUpdateOperationsInput | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxDocumentIssuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -611,6 +714,11 @@ export type OrderCountOrderByAggregateInput = {
   discount?: Prisma.SortOrder
   total?: Prisma.SortOrder
   paidAmount?: Prisma.SortOrder
+  taxDocumentType?: Prisma.SortOrder
+  taxRate?: Prisma.SortOrder
+  taxAmount?: Prisma.SortOrder
+  taxDocumentNumber?: Prisma.SortOrder
+  taxDocumentIssuedAt?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -622,6 +730,8 @@ export type OrderAvgOrderByAggregateInput = {
   discount?: Prisma.SortOrder
   total?: Prisma.SortOrder
   paidAmount?: Prisma.SortOrder
+  taxRate?: Prisma.SortOrder
+  taxAmount?: Prisma.SortOrder
 }
 
 export type OrderMaxOrderByAggregateInput = {
@@ -638,6 +748,11 @@ export type OrderMaxOrderByAggregateInput = {
   discount?: Prisma.SortOrder
   total?: Prisma.SortOrder
   paidAmount?: Prisma.SortOrder
+  taxDocumentType?: Prisma.SortOrder
+  taxRate?: Prisma.SortOrder
+  taxAmount?: Prisma.SortOrder
+  taxDocumentNumber?: Prisma.SortOrder
+  taxDocumentIssuedAt?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -657,6 +772,11 @@ export type OrderMinOrderByAggregateInput = {
   discount?: Prisma.SortOrder
   total?: Prisma.SortOrder
   paidAmount?: Prisma.SortOrder
+  taxDocumentType?: Prisma.SortOrder
+  taxRate?: Prisma.SortOrder
+  taxAmount?: Prisma.SortOrder
+  taxDocumentNumber?: Prisma.SortOrder
+  taxDocumentIssuedAt?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -668,6 +788,8 @@ export type OrderSumOrderByAggregateInput = {
   discount?: Prisma.SortOrder
   total?: Prisma.SortOrder
   paidAmount?: Prisma.SortOrder
+  taxRate?: Prisma.SortOrder
+  taxAmount?: Prisma.SortOrder
 }
 
 export type OrderScalarRelationFilter = {
@@ -767,6 +889,10 @@ export type EnumPaymentStatusFieldUpdateOperationsInput = {
   set?: $Enums.PaymentStatus
 }
 
+export type EnumTaxDocumentTypeFieldUpdateOperationsInput = {
+  set?: $Enums.TaxDocumentType
+}
+
 export type OrderCreateNestedOneWithoutItemsInput = {
   create?: Prisma.XOR<Prisma.OrderCreateWithoutItemsInput, Prisma.OrderUncheckedCreateWithoutItemsInput>
   connectOrCreate?: Prisma.OrderCreateOrConnectWithoutItemsInput
@@ -849,6 +975,11 @@ export type OrderCreateWithoutOrganizationInput = {
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: $Enums.TaxDocumentType
+  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: string | null
+  taxDocumentIssuedAt?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -873,6 +1004,11 @@ export type OrderUncheckedCreateWithoutOrganizationInput = {
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: $Enums.TaxDocumentType
+  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: string | null
+  taxDocumentIssuedAt?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -926,6 +1062,11 @@ export type OrderScalarWhereInput = {
   discount?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFilter<"Order"> | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.StringNullableFilter<"Order"> | string | null
+  taxDocumentIssuedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   notes?: Prisma.StringNullableFilter<"Order"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
@@ -943,6 +1084,11 @@ export type OrderCreateWithoutCustomerInput = {
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: $Enums.TaxDocumentType
+  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: string | null
+  taxDocumentIssuedAt?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -967,6 +1113,11 @@ export type OrderUncheckedCreateWithoutCustomerInput = {
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: $Enums.TaxDocumentType
+  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: string | null
+  taxDocumentIssuedAt?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1015,6 +1166,11 @@ export type OrderCreateWithoutItemsInput = {
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: $Enums.TaxDocumentType
+  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: string | null
+  taxDocumentIssuedAt?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1040,6 +1196,11 @@ export type OrderUncheckedCreateWithoutItemsInput = {
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: $Enums.TaxDocumentType
+  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: string | null
+  taxDocumentIssuedAt?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1077,6 +1238,11 @@ export type OrderUpdateWithoutItemsInput = {
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFieldUpdateOperationsInput | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxDocumentIssuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1102,6 +1268,11 @@ export type OrderUncheckedUpdateWithoutItemsInput = {
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFieldUpdateOperationsInput | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxDocumentIssuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1123,6 +1294,11 @@ export type OrderCreateWithoutPaymentsInput = {
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: $Enums.TaxDocumentType
+  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: string | null
+  taxDocumentIssuedAt?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1148,6 +1324,11 @@ export type OrderUncheckedCreateWithoutPaymentsInput = {
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: $Enums.TaxDocumentType
+  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: string | null
+  taxDocumentIssuedAt?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1185,6 +1366,11 @@ export type OrderUpdateWithoutPaymentsInput = {
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFieldUpdateOperationsInput | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxDocumentIssuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1210,6 +1396,11 @@ export type OrderUncheckedUpdateWithoutPaymentsInput = {
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFieldUpdateOperationsInput | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxDocumentIssuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1231,6 +1422,11 @@ export type OrderCreateWithoutProductionJobsInput = {
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: $Enums.TaxDocumentType
+  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: string | null
+  taxDocumentIssuedAt?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1256,6 +1452,11 @@ export type OrderUncheckedCreateWithoutProductionJobsInput = {
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: $Enums.TaxDocumentType
+  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: string | null
+  taxDocumentIssuedAt?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1293,6 +1494,11 @@ export type OrderUpdateWithoutProductionJobsInput = {
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFieldUpdateOperationsInput | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxDocumentIssuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1318,6 +1524,11 @@ export type OrderUncheckedUpdateWithoutProductionJobsInput = {
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFieldUpdateOperationsInput | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxDocumentIssuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1339,6 +1550,11 @@ export type OrderCreateWithoutStatusHistoryInput = {
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: $Enums.TaxDocumentType
+  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: string | null
+  taxDocumentIssuedAt?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1364,6 +1580,11 @@ export type OrderUncheckedCreateWithoutStatusHistoryInput = {
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: $Enums.TaxDocumentType
+  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: string | null
+  taxDocumentIssuedAt?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1401,6 +1622,11 @@ export type OrderUpdateWithoutStatusHistoryInput = {
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFieldUpdateOperationsInput | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxDocumentIssuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1426,6 +1652,11 @@ export type OrderUncheckedUpdateWithoutStatusHistoryInput = {
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFieldUpdateOperationsInput | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxDocumentIssuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1447,6 +1678,11 @@ export type OrderCreateWithoutCommercialRevisionsInput = {
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: $Enums.TaxDocumentType
+  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: string | null
+  taxDocumentIssuedAt?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1472,6 +1708,11 @@ export type OrderUncheckedCreateWithoutCommercialRevisionsInput = {
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: $Enums.TaxDocumentType
+  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: string | null
+  taxDocumentIssuedAt?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1509,6 +1750,11 @@ export type OrderUpdateWithoutCommercialRevisionsInput = {
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFieldUpdateOperationsInput | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxDocumentIssuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1534,6 +1780,11 @@ export type OrderUncheckedUpdateWithoutCommercialRevisionsInput = {
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFieldUpdateOperationsInput | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxDocumentIssuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1556,6 +1807,11 @@ export type OrderCreateManyOrganizationInput = {
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: $Enums.TaxDocumentType
+  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: string | null
+  taxDocumentIssuedAt?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1573,6 +1829,11 @@ export type OrderUpdateWithoutOrganizationInput = {
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFieldUpdateOperationsInput | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxDocumentIssuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1597,6 +1858,11 @@ export type OrderUncheckedUpdateWithoutOrganizationInput = {
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFieldUpdateOperationsInput | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxDocumentIssuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1620,6 +1886,11 @@ export type OrderUncheckedUpdateManyWithoutOrganizationInput = {
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFieldUpdateOperationsInput | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxDocumentIssuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1638,6 +1909,11 @@ export type OrderCreateManyCustomerInput = {
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: $Enums.TaxDocumentType
+  taxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: string | null
+  taxDocumentIssuedAt?: Date | string | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1655,6 +1931,11 @@ export type OrderUpdateWithoutCustomerInput = {
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFieldUpdateOperationsInput | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxDocumentIssuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1679,6 +1960,11 @@ export type OrderUncheckedUpdateWithoutCustomerInput = {
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFieldUpdateOperationsInput | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxDocumentIssuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1702,6 +1988,11 @@ export type OrderUncheckedUpdateManyWithoutCustomerInput = {
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentType?: Prisma.EnumTaxDocumentTypeFieldUpdateOperationsInput | $Enums.TaxDocumentType
+  taxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxDocumentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxDocumentIssuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1788,6 +2079,11 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   discount?: boolean
   total?: boolean
   paidAmount?: boolean
+  taxDocumentType?: boolean
+  taxRate?: boolean
+  taxAmount?: boolean
+  taxDocumentNumber?: boolean
+  taxDocumentIssuedAt?: boolean
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1815,6 +2111,11 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   discount?: boolean
   total?: boolean
   paidAmount?: boolean
+  taxDocumentType?: boolean
+  taxRate?: boolean
+  taxAmount?: boolean
+  taxDocumentNumber?: boolean
+  taxDocumentIssuedAt?: boolean
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1836,6 +2137,11 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   discount?: boolean
   total?: boolean
   paidAmount?: boolean
+  taxDocumentType?: boolean
+  taxRate?: boolean
+  taxAmount?: boolean
+  taxDocumentNumber?: boolean
+  taxDocumentIssuedAt?: boolean
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1857,12 +2163,17 @@ export type OrderSelectScalar = {
   discount?: boolean
   total?: boolean
   paidAmount?: boolean
+  taxDocumentType?: boolean
+  taxRate?: boolean
+  taxAmount?: boolean
+  taxDocumentNumber?: boolean
+  taxDocumentIssuedAt?: boolean
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "customerId" | "orderNumber" | "status" | "paymentStatus" | "orderedAt" | "promisedAt" | "deliveredAt" | "subtotal" | "discount" | "total" | "paidAmount" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "customerId" | "orderNumber" | "status" | "paymentStatus" | "orderedAt" | "promisedAt" | "deliveredAt" | "subtotal" | "discount" | "total" | "paidAmount" | "taxDocumentType" | "taxRate" | "taxAmount" | "taxDocumentNumber" | "taxDocumentIssuedAt" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
@@ -1907,6 +2218,11 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     discount: runtime.Decimal
     total: runtime.Decimal
     paidAmount: runtime.Decimal
+    taxDocumentType: $Enums.TaxDocumentType
+    taxRate: runtime.Decimal
+    taxAmount: runtime.Decimal
+    taxDocumentNumber: string | null
+    taxDocumentIssuedAt: Date | null
     notes: string | null
     createdAt: Date
     updatedAt: Date
@@ -2353,6 +2669,11 @@ export interface OrderFieldRefs {
   readonly discount: Prisma.FieldRef<"Order", 'Decimal'>
   readonly total: Prisma.FieldRef<"Order", 'Decimal'>
   readonly paidAmount: Prisma.FieldRef<"Order", 'Decimal'>
+  readonly taxDocumentType: Prisma.FieldRef<"Order", 'TaxDocumentType'>
+  readonly taxRate: Prisma.FieldRef<"Order", 'Decimal'>
+  readonly taxAmount: Prisma.FieldRef<"Order", 'Decimal'>
+  readonly taxDocumentNumber: Prisma.FieldRef<"Order", 'String'>
+  readonly taxDocumentIssuedAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly notes: Prisma.FieldRef<"Order", 'String'>
   readonly createdAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Order", 'DateTime'>

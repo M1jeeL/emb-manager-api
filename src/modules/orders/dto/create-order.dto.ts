@@ -1,5 +1,7 @@
 import {
+  ArrayMaxSize,
   IsArray,
+  MaxLength,
   IsDateString,
   IsDecimal,
   IsEnum,
@@ -11,7 +13,7 @@ import {
 
 import { Type } from 'class-transformer';
 
-import { OrderStatus } from '../../../generated/prisma/enums.js';
+import { OrderStatus, TaxDocumentType } from '../../../generated/prisma/enums.js';
 
 import { CreateCustomerDto } from '../../customers/dto/create-customer.dto.js';
 import { CreateOrderItemDto } from './create-order-item.dto.js';
@@ -34,6 +36,11 @@ export class CreateOrderDto {
   @IsDateString()
   promisedAt?: string;
 
+  /** Sin documento (por defecto), boleta (IVA incluido) o factura (IVA aparte). */
+  @IsOptional()
+  @IsEnum(TaxDocumentType)
+  taxDocumentType?: TaxDocumentType;
+
   @IsOptional()
   @IsDecimal(
     { decimal_digits: '0,2' },
@@ -45,10 +52,18 @@ export class CreateOrderDto {
 
   @IsOptional()
   @IsString()
+  @MaxLength(2000)
   notes?: string;
 
+  /**
+   * Prendas del pedido. Un pedido PENDING puede crearse sin prendas
+   * ("sin detalle") y completarse después con PUT /orders/:id/items.
+   * Una cotización siempre necesita al menos una prenda.
+   */
+  @IsOptional()
   @IsArray()
+  @ArrayMaxSize(100)
   @ValidateNested({ each: true })
   @Type(() => CreateOrderItemDto)
-  items!: CreateOrderItemDto[];
+  items?: CreateOrderItemDto[];
 }

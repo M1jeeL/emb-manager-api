@@ -820,9 +820,9 @@ export class ProductionsService {
         skip,
         take: limit,
 
-        orderBy: {
-          createdAt: 'desc',
-        },
+        // Trabajo activo primero (el enum sigue el orden PENDING, IN_PROGRESS,
+        // PAUSED, COMPLETED, CANCELLED); dentro de cada estado, lo más reciente.
+        orderBy: [{ status: 'asc' }, { createdAt: 'desc' }],
 
         select: this.productionListSelect,
       }),
@@ -1192,7 +1192,7 @@ export class ProductionsService {
     await this.recalculateOrderStateOnly(tx, orderId);
   }
 
-  private async recalculateOrderItemState(
+  async recalculateOrderItemState(
     tx: Prisma.TransactionClient,
     orderItemId: string,
   ) {
@@ -1321,7 +1321,7 @@ export class ProductionsService {
     });
   }
 
-  private async recalculateOrderStateOnly(
+  async recalculateOrderStateOnly(
     tx: Prisma.TransactionClient,
     orderId: string,
   ) {

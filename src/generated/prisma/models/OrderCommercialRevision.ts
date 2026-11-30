@@ -30,6 +30,7 @@ export type OrderCommercialRevisionAvgAggregateOutputType = {
   revision: number | null
   subtotal: runtime.Decimal | null
   discount: runtime.Decimal | null
+  taxAmount: runtime.Decimal | null
   total: runtime.Decimal | null
 }
 
@@ -37,6 +38,7 @@ export type OrderCommercialRevisionSumAggregateOutputType = {
   revision: number | null
   subtotal: runtime.Decimal | null
   discount: runtime.Decimal | null
+  taxAmount: runtime.Decimal | null
   total: runtime.Decimal | null
 }
 
@@ -46,6 +48,7 @@ export type OrderCommercialRevisionMinAggregateOutputType = {
   revision: number | null
   subtotal: runtime.Decimal | null
   discount: runtime.Decimal | null
+  taxAmount: runtime.Decimal | null
   total: runtime.Decimal | null
   reason: string | null
   changedByUserId: string | null
@@ -58,6 +61,7 @@ export type OrderCommercialRevisionMaxAggregateOutputType = {
   revision: number | null
   subtotal: runtime.Decimal | null
   discount: runtime.Decimal | null
+  taxAmount: runtime.Decimal | null
   total: runtime.Decimal | null
   reason: string | null
   changedByUserId: string | null
@@ -70,6 +74,7 @@ export type OrderCommercialRevisionCountAggregateOutputType = {
   revision: number
   subtotal: number
   discount: number
+  taxAmount: number
   total: number
   reason: number
   changedByUserId: number
@@ -82,6 +87,7 @@ export type OrderCommercialRevisionAvgAggregateInputType = {
   revision?: true
   subtotal?: true
   discount?: true
+  taxAmount?: true
   total?: true
 }
 
@@ -89,6 +95,7 @@ export type OrderCommercialRevisionSumAggregateInputType = {
   revision?: true
   subtotal?: true
   discount?: true
+  taxAmount?: true
   total?: true
 }
 
@@ -98,6 +105,7 @@ export type OrderCommercialRevisionMinAggregateInputType = {
   revision?: true
   subtotal?: true
   discount?: true
+  taxAmount?: true
   total?: true
   reason?: true
   changedByUserId?: true
@@ -110,6 +118,7 @@ export type OrderCommercialRevisionMaxAggregateInputType = {
   revision?: true
   subtotal?: true
   discount?: true
+  taxAmount?: true
   total?: true
   reason?: true
   changedByUserId?: true
@@ -122,6 +131,7 @@ export type OrderCommercialRevisionCountAggregateInputType = {
   revision?: true
   subtotal?: true
   discount?: true
+  taxAmount?: true
   total?: true
   reason?: true
   changedByUserId?: true
@@ -221,6 +231,7 @@ export type OrderCommercialRevisionGroupByOutputType = {
   revision: number
   subtotal: runtime.Decimal
   discount: runtime.Decimal
+  taxAmount: runtime.Decimal
   total: runtime.Decimal
   reason: string | null
   changedByUserId: string | null
@@ -256,6 +267,7 @@ export type OrderCommercialRevisionWhereInput = {
   revision?: Prisma.IntFilter<"OrderCommercialRevision"> | number
   subtotal?: Prisma.DecimalFilter<"OrderCommercialRevision"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFilter<"OrderCommercialRevision"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFilter<"OrderCommercialRevision"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFilter<"OrderCommercialRevision"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: Prisma.StringNullableFilter<"OrderCommercialRevision"> | string | null
   changedByUserId?: Prisma.StringNullableFilter<"OrderCommercialRevision"> | string | null
@@ -270,6 +282,7 @@ export type OrderCommercialRevisionOrderByWithRelationInput = {
   revision?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  taxAmount?: Prisma.SortOrder
   total?: Prisma.SortOrder
   reason?: Prisma.SortOrderInput | Prisma.SortOrder
   changedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -288,6 +301,7 @@ export type OrderCommercialRevisionWhereUniqueInput = Prisma.AtLeast<{
   revision?: Prisma.IntFilter<"OrderCommercialRevision"> | number
   subtotal?: Prisma.DecimalFilter<"OrderCommercialRevision"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFilter<"OrderCommercialRevision"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFilter<"OrderCommercialRevision"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFilter<"OrderCommercialRevision"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: Prisma.StringNullableFilter<"OrderCommercialRevision"> | string | null
   changedByUserId?: Prisma.StringNullableFilter<"OrderCommercialRevision"> | string | null
@@ -302,6 +316,7 @@ export type OrderCommercialRevisionOrderByWithAggregationInput = {
   revision?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  taxAmount?: Prisma.SortOrder
   total?: Prisma.SortOrder
   reason?: Prisma.SortOrderInput | Prisma.SortOrder
   changedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -322,6 +337,7 @@ export type OrderCommercialRevisionScalarWhereWithAggregatesInput = {
   revision?: Prisma.IntWithAggregatesFilter<"OrderCommercialRevision"> | number
   subtotal?: Prisma.DecimalWithAggregatesFilter<"OrderCommercialRevision"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalWithAggregatesFilter<"OrderCommercialRevision"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalWithAggregatesFilter<"OrderCommercialRevision"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalWithAggregatesFilter<"OrderCommercialRevision"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: Prisma.StringNullableWithAggregatesFilter<"OrderCommercialRevision"> | string | null
   changedByUserId?: Prisma.StringNullableWithAggregatesFilter<"OrderCommercialRevision"> | string | null
@@ -333,6 +349,7 @@ export type OrderCommercialRevisionCreateInput = {
   revision: number
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: string | null
   createdAt?: Date | string
@@ -346,6 +363,7 @@ export type OrderCommercialRevisionUncheckedCreateInput = {
   revision: number
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: string | null
   changedByUserId?: string | null
@@ -357,6 +375,7 @@ export type OrderCommercialRevisionUpdateInput = {
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -370,6 +389,7 @@ export type OrderCommercialRevisionUncheckedUpdateInput = {
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -382,6 +402,7 @@ export type OrderCommercialRevisionCreateManyInput = {
   revision: number
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: string | null
   changedByUserId?: string | null
@@ -393,6 +414,7 @@ export type OrderCommercialRevisionUpdateManyMutationInput = {
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -404,6 +426,7 @@ export type OrderCommercialRevisionUncheckedUpdateManyInput = {
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -431,6 +454,7 @@ export type OrderCommercialRevisionCountOrderByAggregateInput = {
   revision?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  taxAmount?: Prisma.SortOrder
   total?: Prisma.SortOrder
   reason?: Prisma.SortOrder
   changedByUserId?: Prisma.SortOrder
@@ -441,6 +465,7 @@ export type OrderCommercialRevisionAvgOrderByAggregateInput = {
   revision?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  taxAmount?: Prisma.SortOrder
   total?: Prisma.SortOrder
 }
 
@@ -450,6 +475,7 @@ export type OrderCommercialRevisionMaxOrderByAggregateInput = {
   revision?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  taxAmount?: Prisma.SortOrder
   total?: Prisma.SortOrder
   reason?: Prisma.SortOrder
   changedByUserId?: Prisma.SortOrder
@@ -462,6 +488,7 @@ export type OrderCommercialRevisionMinOrderByAggregateInput = {
   revision?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  taxAmount?: Prisma.SortOrder
   total?: Prisma.SortOrder
   reason?: Prisma.SortOrder
   changedByUserId?: Prisma.SortOrder
@@ -472,6 +499,7 @@ export type OrderCommercialRevisionSumOrderByAggregateInput = {
   revision?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  taxAmount?: Prisma.SortOrder
   total?: Prisma.SortOrder
 }
 
@@ -564,6 +592,7 @@ export type OrderCommercialRevisionCreateWithoutChangedByInput = {
   revision: number
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: string | null
   createdAt?: Date | string
@@ -576,6 +605,7 @@ export type OrderCommercialRevisionUncheckedCreateWithoutChangedByInput = {
   revision: number
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: string | null
   createdAt?: Date | string
@@ -616,6 +646,7 @@ export type OrderCommercialRevisionScalarWhereInput = {
   revision?: Prisma.IntFilter<"OrderCommercialRevision"> | number
   subtotal?: Prisma.DecimalFilter<"OrderCommercialRevision"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFilter<"OrderCommercialRevision"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFilter<"OrderCommercialRevision"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFilter<"OrderCommercialRevision"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: Prisma.StringNullableFilter<"OrderCommercialRevision"> | string | null
   changedByUserId?: Prisma.StringNullableFilter<"OrderCommercialRevision"> | string | null
@@ -627,6 +658,7 @@ export type OrderCommercialRevisionCreateWithoutOrderInput = {
   revision: number
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: string | null
   createdAt?: Date | string
@@ -638,6 +670,7 @@ export type OrderCommercialRevisionUncheckedCreateWithoutOrderInput = {
   revision: number
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: string | null
   changedByUserId?: string | null
@@ -676,6 +709,7 @@ export type OrderCommercialRevisionCreateManyChangedByInput = {
   revision: number
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: string | null
   createdAt?: Date | string
@@ -686,6 +720,7 @@ export type OrderCommercialRevisionUpdateWithoutChangedByInput = {
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -698,6 +733,7 @@ export type OrderCommercialRevisionUncheckedUpdateWithoutChangedByInput = {
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -709,6 +745,7 @@ export type OrderCommercialRevisionUncheckedUpdateManyWithoutChangedByInput = {
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -719,6 +756,7 @@ export type OrderCommercialRevisionCreateManyOrderInput = {
   revision: number
   subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: string | null
   changedByUserId?: string | null
@@ -730,6 +768,7 @@ export type OrderCommercialRevisionUpdateWithoutOrderInput = {
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -741,6 +780,7 @@ export type OrderCommercialRevisionUncheckedUpdateWithoutOrderInput = {
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -752,6 +792,7 @@ export type OrderCommercialRevisionUncheckedUpdateManyWithoutOrderInput = {
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -766,6 +807,7 @@ export type OrderCommercialRevisionSelect<ExtArgs extends runtime.Types.Extensio
   revision?: boolean
   subtotal?: boolean
   discount?: boolean
+  taxAmount?: boolean
   total?: boolean
   reason?: boolean
   changedByUserId?: boolean
@@ -780,6 +822,7 @@ export type OrderCommercialRevisionSelectCreateManyAndReturn<ExtArgs extends run
   revision?: boolean
   subtotal?: boolean
   discount?: boolean
+  taxAmount?: boolean
   total?: boolean
   reason?: boolean
   changedByUserId?: boolean
@@ -794,6 +837,7 @@ export type OrderCommercialRevisionSelectUpdateManyAndReturn<ExtArgs extends run
   revision?: boolean
   subtotal?: boolean
   discount?: boolean
+  taxAmount?: boolean
   total?: boolean
   reason?: boolean
   changedByUserId?: boolean
@@ -808,13 +852,14 @@ export type OrderCommercialRevisionSelectScalar = {
   revision?: boolean
   subtotal?: boolean
   discount?: boolean
+  taxAmount?: boolean
   total?: boolean
   reason?: boolean
   changedByUserId?: boolean
   createdAt?: boolean
 }
 
-export type OrderCommercialRevisionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "revision" | "subtotal" | "discount" | "total" | "reason" | "changedByUserId" | "createdAt", ExtArgs["result"]["orderCommercialRevision"]>
+export type OrderCommercialRevisionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "revision" | "subtotal" | "discount" | "taxAmount" | "total" | "reason" | "changedByUserId" | "createdAt", ExtArgs["result"]["orderCommercialRevision"]>
 export type OrderCommercialRevisionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
   changedBy?: boolean | Prisma.OrderCommercialRevision$changedByArgs<ExtArgs>
@@ -840,6 +885,7 @@ export type $OrderCommercialRevisionPayload<ExtArgs extends runtime.Types.Extens
     revision: number
     subtotal: runtime.Decimal
     discount: runtime.Decimal
+    taxAmount: runtime.Decimal
     total: runtime.Decimal
     reason: string | null
     changedByUserId: string | null
@@ -1274,6 +1320,7 @@ export interface OrderCommercialRevisionFieldRefs {
   readonly revision: Prisma.FieldRef<"OrderCommercialRevision", 'Int'>
   readonly subtotal: Prisma.FieldRef<"OrderCommercialRevision", 'Decimal'>
   readonly discount: Prisma.FieldRef<"OrderCommercialRevision", 'Decimal'>
+  readonly taxAmount: Prisma.FieldRef<"OrderCommercialRevision", 'Decimal'>
   readonly total: Prisma.FieldRef<"OrderCommercialRevision", 'Decimal'>
   readonly reason: Prisma.FieldRef<"OrderCommercialRevision", 'String'>
   readonly changedByUserId: Prisma.FieldRef<"OrderCommercialRevision", 'String'>

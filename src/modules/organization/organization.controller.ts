@@ -16,7 +16,7 @@ export class OrganizationController {
   constructor(private readonly service: OrganizationService) {}
 
   @Get('current')
-  @Roles(UserRole.OWNER, UserRole.ADMIN)
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MANAGER, UserRole.EMPLOYEE)
   getCurrent(@CurrentUser() user: JwtUser) {
     return this.service.getCurrent(user.organizationId);
   }

@@ -1,4 +1,5 @@
-import { IsDateString, IsDecimal, IsOptional, IsString, MaxLength, Matches } from 'class-validator';
+import { IsDateString, IsDecimal, IsEnum, IsOptional, IsString, MaxLength, Matches } from 'class-validator';
+import { TaxDocumentType } from '../../../generated/prisma/enums.js';
 
 export class UpdateOrderDto {
   @IsOptional()
@@ -21,4 +22,9 @@ export class UpdateOrderDto {
   @IsString()
   @MaxLength(2000)
   notes?: string | null;
+
+  /** Cambia el documento tributario y recalcula el IVA y el total. */
+  @IsOptional()
+  @IsEnum(TaxDocumentType)
+  taxDocumentType?: TaxDocumentType;
 }

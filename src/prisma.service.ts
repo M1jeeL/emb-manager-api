@@ -12,7 +12,12 @@ export class PrismaService
       connectionString: process.env.DATABASE_URL as string,
     });
 
-    super({ adapter });
+    // Margen por defecto para transacciones interactivas: la base es remota
+    // (Supabase) y el límite de Prisma de 5 s se alcanza con facilidad.
+    super({
+      adapter,
+      transactionOptions: { maxWait: 10_000, timeout: 20_000 },
+    });
   }
 
   async onModuleInit() {

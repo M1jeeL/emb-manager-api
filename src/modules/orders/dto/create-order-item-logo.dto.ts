@@ -4,6 +4,8 @@ import {
   IsOptional,
   IsString,
   IsUUID,
+  Matches,
+  Max,
   Min,
   ValidateIf,
   ValidateNested,
@@ -28,7 +30,18 @@ export class CreateOrderItemLogoDto {
   @IsOptional()
   @IsInt()
   @Min(1)
+  @Max(100000)
   quantity?: number;
+
+  /**
+   * Precio unitario acordado para este pedido. Si se omite se usa
+   * el precio vigente del logo.
+   */
+  @IsOptional()
+  @Matches(/^\d{1,10}(\.\d{1,2})?$/, {
+    message: 'El precio debe ser un monto no negativo con máximo 2 decimales',
+  })
+  unitPrice?: string;
 
   @IsOptional()
   @IsString()

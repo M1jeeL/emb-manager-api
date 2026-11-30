@@ -1,5 +1,7 @@
 import {
+  ArrayMaxSize,
   IsArray,
+  Max,
   IsInt,
   MaxLength,
   IsOptional,
@@ -34,10 +36,12 @@ export class CreateOrderItemDto {
 
   @IsInt()
   @Min(1)
+  @Max(100000)
   quantity!: number;
 
   @IsOptional()
   @IsArray()
+  @ArrayMaxSize(30)
   @ValidateNested({ each: true })
   @Type(() => CreateOrderItemLogoDto)
   logos?: CreateOrderItemLogoDto[];

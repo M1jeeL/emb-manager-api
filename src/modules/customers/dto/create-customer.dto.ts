@@ -35,6 +35,12 @@ export class CreateCustomerDto {
   @MaxLength(150)
   companyName?: string;
 
+  /** Giro comercial (necesario para factura). */
+  @IsOptional()
+  @IsString()
+  @MaxLength(150)
+  businessActivity?: string;
+
   @IsOptional()
   @IsString()
   @MaxLength(255)

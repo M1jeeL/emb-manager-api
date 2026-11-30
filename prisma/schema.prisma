@@ -64,6 +64,15 @@ enum PaymentMethod {
   OTHER
 }
 
+// Documento tributario del pedido (Chile).
+// NONE: venta sin documento, se cobra el valor neto.
+// BOLETA / FACTURA: se suma IVA al valor neto.
+enum TaxDocumentType {
+  NONE
+  BOLETA
+  FACTURA
+}
+
 enum OrderItemStatus {
   PENDING
   IN_PROGRESS
@@ -302,6 +311,8 @@ model Customer {
 
   taxId       String?
   companyName String?
+  // Giro comercial, requerido para emitir factura.
+  businessActivity String?
 
   address String?
   city    String?
@@ -493,10 +504,20 @@ model Order {
   deliveredAt DateTime?
 
   // Totales monetarios.
+  // subtotal y discount son valores netos (sin IVA).
+  // total = subtotal - discount + taxAmount (lo que paga el cliente).
   subtotal   Decimal @default(0) @db.Decimal(12, 2)
   discount   Decimal @default(0) @db.Decimal(12, 2)
   total      Decimal @default(0) @db.Decimal(12, 2)
   paidAmount Decimal @default(0) @db.Decimal(12, 2)
+
+  // Tributación: tasa congelada al momento de calcular (0.19 = 19 %).
+  taxDocumentType     TaxDocumentType @default(NONE)
+  taxRate             Decimal         @default(0) @db.Decimal(5, 4)
+  taxAmount           Decimal         @default(0) @db.Decimal(12, 2)
+  // Folio y fecha cuando la boleta/factura ya fue emitida en el SII.
+  taxDocumentNumber   String?
+  taxDocumentIssuedAt DateTime?
 
   notes String?
 
@@ -522,6 +543,7 @@ model Order {
   @@index([organizationId, paymentStatus])
   @@index([organizationId, customerId])
   @@index([organizationId, orderedAt])
+  @@index([organizationId, taxDocumentType, taxDocumentIssuedAt])
   @@map("orders")
 }
 
@@ -714,6 +736,7 @@ model OrderCommercialRevision {
 
   subtotal Decimal @db.Decimal(12, 2)
   discount Decimal @db.Decimal(12, 2)
+  taxAmount Decimal @default(0) @db.Decimal(12, 2)
   total Decimal @db.Decimal(12, 2)
 
   reason String?

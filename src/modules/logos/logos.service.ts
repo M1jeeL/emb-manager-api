@@ -403,7 +403,18 @@ export class LogosService {
       `${randomUUID()}-${safeFileName}`,
     ].join('/');
 
-    await this.storageService.upload(storageKey, file.buffer, file.mimetype);
+    // Las imágenes ya fueron validadas contra una lista de MIME permitidos.
+    // Los archivos de máquina se guardan como binario descargable para que
+    // un MIME manipulado (p. ej. text/html) no se sirva como página.
+    const isImage = dto.type === LogoFileType.IMAGE;
+    const contentType = isImage ? file.mimetype : 'application/octet-stream';
+
+    await this.storageService.upload(
+      storageKey,
+      file.buffer,
+      contentType,
+      isImage ? {} : { attachmentName: safeFileName },
+    );
 
     try {
       const createdFile = await this.prisma.$transaction(async (tx) => {
@@ -427,7 +438,7 @@ export class LogosService {
             format: extension.toUpperCase(),
             fileName: file.originalname,
             storageKey,
-            mimeType: file.mimetype,
+            mimeType: contentType,
             fileSize: BigInt(file.size),
             isPrimary: dto.isPrimary ?? false,
           },

@@ -26,7 +26,6 @@ export class PaymentQueryDto {
   limit?: number;
 
   @IsOptional()
-  @Type(() => Number)
   @IsUUID()
   orderId?: string;
 

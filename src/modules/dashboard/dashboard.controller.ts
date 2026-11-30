@@ -1,6 +1,7 @@
 import { Controller, Get, Query, UseGuards } from '@nestjs/common';
 
 import { DashboardService } from './dashboard.service.js';
+import { DashboardSummaryQuery } from './queries/dashboard-summary.query.js';
 import { DashboardQueryDto } from './dto/dashboard-query.dto.js';
 
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard.js';
@@ -17,7 +18,16 @@ import { UserRole } from '../../generated/prisma/enums.js';
 @UseGuards(JwtAuthGuard, SubscriptionGuard, RolesGuard)
 @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MANAGER)
 export class DashboardController {
-  constructor(private readonly dashboardService: DashboardService) {}
+  constructor(
+    private readonly dashboardService: DashboardService,
+    private readonly summaryQuery: DashboardSummaryQuery,
+  ) {}
+
+  /** Indicadores clave del taller (dashboard principal). */
+  @Get('summary')
+  getSummary(@CurrentUser() user: JwtUser) {
+    return this.summaryQuery.getSummary(user.organizationId);
+  }
 
   @Get('overview')
   getOverview(@CurrentUser() user: JwtUser, @Query() query: DashboardQueryDto) {

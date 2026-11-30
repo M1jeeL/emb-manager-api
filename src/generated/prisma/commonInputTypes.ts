@@ -416,6 +416,13 @@ export type EnumPaymentStatusFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumPaymentStatusFilter<$PrismaModel> | $Enums.PaymentStatus
 }
 
+export type EnumTaxDocumentTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.TaxDocumentType | Prisma.EnumTaxDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.TaxDocumentType[] | Prisma.ListEnumTaxDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TaxDocumentType[] | Prisma.ListEnumTaxDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTaxDocumentTypeFilter<$PrismaModel> | $Enums.TaxDocumentType
+}
+
 export type EnumOrderStatusWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.OrderStatus | Prisma.EnumOrderStatusFieldRefInput<$PrismaModel>
   in?: $Enums.OrderStatus[] | Prisma.ListEnumOrderStatusFieldRefInput<$PrismaModel>
@@ -434,6 +441,16 @@ export type EnumPaymentStatusWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumPaymentStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumPaymentStatusFilter<$PrismaModel>
+}
+
+export type EnumTaxDocumentTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TaxDocumentType | Prisma.EnumTaxDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.TaxDocumentType[] | Prisma.ListEnumTaxDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TaxDocumentType[] | Prisma.ListEnumTaxDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTaxDocumentTypeWithAggregatesFilter<$PrismaModel> | $Enums.TaxDocumentType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTaxDocumentTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTaxDocumentTypeFilter<$PrismaModel>
 }
 
 export type EnumOrderItemStatusFilter<$PrismaModel = never> = {
@@ -1038,6 +1055,13 @@ export type NestedEnumPaymentStatusFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumPaymentStatusFilter<$PrismaModel> | $Enums.PaymentStatus
 }
 
+export type NestedEnumTaxDocumentTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.TaxDocumentType | Prisma.EnumTaxDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.TaxDocumentType[] | Prisma.ListEnumTaxDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TaxDocumentType[] | Prisma.ListEnumTaxDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTaxDocumentTypeFilter<$PrismaModel> | $Enums.TaxDocumentType
+}
+
 export type NestedEnumOrderStatusWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.OrderStatus | Prisma.EnumOrderStatusFieldRefInput<$PrismaModel>
   in?: $Enums.OrderStatus[] | Prisma.ListEnumOrderStatusFieldRefInput<$PrismaModel>
@@ -1056,6 +1080,16 @@ export type NestedEnumPaymentStatusWithAggregatesFilter<$PrismaModel = never> = 
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumPaymentStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumPaymentStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumTaxDocumentTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TaxDocumentType | Prisma.EnumTaxDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.TaxDocumentType[] | Prisma.ListEnumTaxDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TaxDocumentType[] | Prisma.ListEnumTaxDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTaxDocumentTypeWithAggregatesFilter<$PrismaModel> | $Enums.TaxDocumentType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTaxDocumentTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTaxDocumentTypeFilter<$PrismaModel>
 }
 
 export type NestedEnumOrderItemStatusFilter<$PrismaModel = never> = {

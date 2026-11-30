@@ -7,6 +7,7 @@ import { DashboardOperationsQuery } from './queries/dashboard-operations.query.j
 import { DashboardProductionQuery } from './queries/dashboard-production.query';
 import { DashboardCustomersQuery } from './queries/dashboard-customers.query';
 import { DashboardAlertsQuery } from './queries/dashboard-alerts.query';
+import { DashboardSummaryQuery } from './queries/dashboard-summary.query.js';
 
 @Module({
   controllers: [DashboardController],
@@ -18,6 +19,7 @@ import { DashboardAlertsQuery } from './queries/dashboard-alerts.query';
     DashboardProductionQuery,
     DashboardCustomersQuery,
     DashboardAlertsQuery,
+    DashboardSummaryQuery,
   ],
 })
 export class DashboardModule {}

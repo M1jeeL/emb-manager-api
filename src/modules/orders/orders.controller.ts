@@ -1,11 +1,13 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   ParseUUIDPipe,
   Patch,
   Post,
+  Put,
   Query,
   UseGuards,
 } from '@nestjs/common';
@@ -16,6 +18,8 @@ import { CreateOrderDto } from './dto/create-order.dto.js';
 import { OrderQueryDto } from './dto/order-query.dto.js';
 import { UpdateOrderDto } from './dto/update-order.dto.js';
 import { UpdateOrderStatusDto } from './dto/update-order-status.dto.js';
+import { UpdateOrderItemsDto } from './dto/update-order-items.dto.js';
+import { UpdateTaxDocumentDto } from './dto/update-tax-document.dto.js';
 
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard.js';
 
@@ -61,6 +65,54 @@ export class OrdersController {
     @Body() dto: UpdateOrderDto,
   ) {
     return this.ordersService.update(user.organizationId, id, user.userId, dto);
+  }
+
+  @Put(':id/items')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MANAGER)
+  updateItems(
+    @CurrentUser() user: JwtUser,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: UpdateOrderItemsDto,
+  ) {
+    return this.ordersService.updateItems(
+      user.organizationId,
+      user.userId,
+      id,
+      dto,
+    );
+  }
+
+  @Post(':id/duplicate')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MANAGER)
+  duplicate(
+    @CurrentUser() user: JwtUser,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.ordersService.duplicate(user.organizationId, user.userId, id);
+  }
+
+  @Patch(':id/tax-document')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MANAGER)
+  updateTaxDocument(
+    @CurrentUser() user: JwtUser,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: UpdateTaxDocumentDto,
+  ) {
+    return this.ordersService.updateTaxDocument(
+      user.organizationId,
+      user.userId,
+      id,
+      dto,
+    );
+  }
+
+  @Delete(':id')
+  @Roles(UserRole.OWNER, UserRole.ADMIN)
+  remove(
+    @CurrentUser() user: JwtUser,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.ordersService.remove(user.organizationId, user.userId, id);
   }
 
   @Patch(':id/status')

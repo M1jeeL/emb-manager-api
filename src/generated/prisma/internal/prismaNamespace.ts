@@ -2274,6 +2274,7 @@ export const CustomerScalarFieldEnum = {
   phone: 'phone',
   taxId: 'taxId',
   companyName: 'companyName',
+  businessActivity: 'businessActivity',
   address: 'address',
   city: 'city',
   status: 'status',
@@ -2367,6 +2368,11 @@ export const OrderScalarFieldEnum = {
   discount: 'discount',
   total: 'total',
   paidAmount: 'paidAmount',
+  taxDocumentType: 'taxDocumentType',
+  taxRate: 'taxRate',
+  taxAmount: 'taxAmount',
+  taxDocumentNumber: 'taxDocumentNumber',
+  taxDocumentIssuedAt: 'taxDocumentIssuedAt',
   notes: 'notes',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -2460,6 +2466,7 @@ export const OrderCommercialRevisionScalarFieldEnum = {
   revision: 'revision',
   subtotal: 'subtotal',
   discount: 'discount',
+  taxAmount: 'taxAmount',
   total: 'total',
   reason: 'reason',
   changedByUserId: 'changedByUserId',
@@ -2798,6 +2805,20 @@ export type EnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
  * Reference to a field of type 'PaymentStatus[]'
  */
 export type ListEnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TaxDocumentType'
+ */
+export type EnumTaxDocumentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TaxDocumentType'>
+    
+
+
+/**
+ * Reference to a field of type 'TaxDocumentType[]'
+ */
+export type ListEnumTaxDocumentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TaxDocumentType[]'>
     
 
 

@@ -3,6 +3,7 @@ import {
   Controller,
   Get,
   Param,
+  ParseUUIDPipe,
   Patch,
   Post,
   Query,
@@ -42,8 +43,16 @@ export class CustomersController {
     return this.customersService.findAll(user.organizationId, query);
   }
 
+  @Get(':id/overview')
+  getOverview(
+    @CurrentUser() user: JwtUser,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.customersService.getOverview(user.organizationId, id, user.role);
+  }
+
   @Get(':id')
-  findOne(@CurrentUser() user: JwtUser, @Param('id') id: string) {
+  findOne(@CurrentUser() user: JwtUser, @Param('id', ParseUUIDPipe) id: string) {
     return this.customersService.findOne(user.organizationId, id);
   }
 

@@ -32,6 +32,7 @@ export type CustomerMinAggregateOutputType = {
   phone: string | null
   taxId: string | null
   companyName: string | null
+  businessActivity: string | null
   address: string | null
   city: string | null
   status: $Enums.CustomerStatus | null
@@ -48,6 +49,7 @@ export type CustomerMaxAggregateOutputType = {
   phone: string | null
   taxId: string | null
   companyName: string | null
+  businessActivity: string | null
   address: string | null
   city: string | null
   status: $Enums.CustomerStatus | null
@@ -64,6 +66,7 @@ export type CustomerCountAggregateOutputType = {
   phone: number
   taxId: number
   companyName: number
+  businessActivity: number
   address: number
   city: number
   status: number
@@ -82,6 +85,7 @@ export type CustomerMinAggregateInputType = {
   phone?: true
   taxId?: true
   companyName?: true
+  businessActivity?: true
   address?: true
   city?: true
   status?: true
@@ -98,6 +102,7 @@ export type CustomerMaxAggregateInputType = {
   phone?: true
   taxId?: true
   companyName?: true
+  businessActivity?: true
   address?: true
   city?: true
   status?: true
@@ -114,6 +119,7 @@ export type CustomerCountAggregateInputType = {
   phone?: true
   taxId?: true
   companyName?: true
+  businessActivity?: true
   address?: true
   city?: true
   status?: true
@@ -203,6 +209,7 @@ export type CustomerGroupByOutputType = {
   phone: string | null
   taxId: string | null
   companyName: string | null
+  businessActivity: string | null
   address: string | null
   city: string | null
   status: $Enums.CustomerStatus
@@ -240,6 +247,7 @@ export type CustomerWhereInput = {
   phone?: Prisma.StringNullableFilter<"Customer"> | string | null
   taxId?: Prisma.StringNullableFilter<"Customer"> | string | null
   companyName?: Prisma.StringNullableFilter<"Customer"> | string | null
+  businessActivity?: Prisma.StringNullableFilter<"Customer"> | string | null
   address?: Prisma.StringNullableFilter<"Customer"> | string | null
   city?: Prisma.StringNullableFilter<"Customer"> | string | null
   status?: Prisma.EnumCustomerStatusFilter<"Customer"> | $Enums.CustomerStatus
@@ -259,6 +267,7 @@ export type CustomerOrderByWithRelationInput = {
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   taxId?: Prisma.SortOrderInput | Prisma.SortOrder
   companyName?: Prisma.SortOrderInput | Prisma.SortOrder
+  businessActivity?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
   city?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -281,6 +290,7 @@ export type CustomerWhereUniqueInput = Prisma.AtLeast<{
   phone?: Prisma.StringNullableFilter<"Customer"> | string | null
   taxId?: Prisma.StringNullableFilter<"Customer"> | string | null
   companyName?: Prisma.StringNullableFilter<"Customer"> | string | null
+  businessActivity?: Prisma.StringNullableFilter<"Customer"> | string | null
   address?: Prisma.StringNullableFilter<"Customer"> | string | null
   city?: Prisma.StringNullableFilter<"Customer"> | string | null
   status?: Prisma.EnumCustomerStatusFilter<"Customer"> | $Enums.CustomerStatus
@@ -300,6 +310,7 @@ export type CustomerOrderByWithAggregationInput = {
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   taxId?: Prisma.SortOrderInput | Prisma.SortOrder
   companyName?: Prisma.SortOrderInput | Prisma.SortOrder
+  businessActivity?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
   city?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -322,6 +333,7 @@ export type CustomerScalarWhereWithAggregatesInput = {
   phone?: Prisma.StringNullableWithAggregatesFilter<"Customer"> | string | null
   taxId?: Prisma.StringNullableWithAggregatesFilter<"Customer"> | string | null
   companyName?: Prisma.StringNullableWithAggregatesFilter<"Customer"> | string | null
+  businessActivity?: Prisma.StringNullableWithAggregatesFilter<"Customer"> | string | null
   address?: Prisma.StringNullableWithAggregatesFilter<"Customer"> | string | null
   city?: Prisma.StringNullableWithAggregatesFilter<"Customer"> | string | null
   status?: Prisma.EnumCustomerStatusWithAggregatesFilter<"Customer"> | $Enums.CustomerStatus
@@ -337,6 +349,7 @@ export type CustomerCreateInput = {
   phone?: string | null
   taxId?: string | null
   companyName?: string | null
+  businessActivity?: string | null
   address?: string | null
   city?: string | null
   status?: $Enums.CustomerStatus
@@ -356,6 +369,7 @@ export type CustomerUncheckedCreateInput = {
   phone?: string | null
   taxId?: string | null
   companyName?: string | null
+  businessActivity?: string | null
   address?: string | null
   city?: string | null
   status?: $Enums.CustomerStatus
@@ -373,6 +387,7 @@ export type CustomerUpdateInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessActivity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
@@ -392,6 +407,7 @@ export type CustomerUncheckedUpdateInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessActivity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
@@ -410,6 +426,7 @@ export type CustomerCreateManyInput = {
   phone?: string | null
   taxId?: string | null
   companyName?: string | null
+  businessActivity?: string | null
   address?: string | null
   city?: string | null
   status?: $Enums.CustomerStatus
@@ -425,6 +442,7 @@ export type CustomerUpdateManyMutationInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessActivity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
@@ -441,6 +459,7 @@ export type CustomerUncheckedUpdateManyInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessActivity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
@@ -467,6 +486,7 @@ export type CustomerCountOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   taxId?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
+  businessActivity?: Prisma.SortOrder
   address?: Prisma.SortOrder
   city?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -483,6 +503,7 @@ export type CustomerMaxOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   taxId?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
+  businessActivity?: Prisma.SortOrder
   address?: Prisma.SortOrder
   city?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -499,6 +520,7 @@ export type CustomerMinOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   taxId?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
+  businessActivity?: Prisma.SortOrder
   address?: Prisma.SortOrder
   city?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -600,6 +622,7 @@ export type CustomerCreateWithoutOrganizationInput = {
   phone?: string | null
   taxId?: string | null
   companyName?: string | null
+  businessActivity?: string | null
   address?: string | null
   city?: string | null
   status?: $Enums.CustomerStatus
@@ -617,6 +640,7 @@ export type CustomerUncheckedCreateWithoutOrganizationInput = {
   phone?: string | null
   taxId?: string | null
   companyName?: string | null
+  businessActivity?: string | null
   address?: string | null
   city?: string | null
   status?: $Enums.CustomerStatus
@@ -664,6 +688,7 @@ export type CustomerScalarWhereInput = {
   phone?: Prisma.StringNullableFilter<"Customer"> | string | null
   taxId?: Prisma.StringNullableFilter<"Customer"> | string | null
   companyName?: Prisma.StringNullableFilter<"Customer"> | string | null
+  businessActivity?: Prisma.StringNullableFilter<"Customer"> | string | null
   address?: Prisma.StringNullableFilter<"Customer"> | string | null
   city?: Prisma.StringNullableFilter<"Customer"> | string | null
   status?: Prisma.EnumCustomerStatusFilter<"Customer"> | $Enums.CustomerStatus
@@ -679,6 +704,7 @@ export type CustomerCreateWithoutLogosInput = {
   phone?: string | null
   taxId?: string | null
   companyName?: string | null
+  businessActivity?: string | null
   address?: string | null
   city?: string | null
   status?: $Enums.CustomerStatus
@@ -697,6 +723,7 @@ export type CustomerUncheckedCreateWithoutLogosInput = {
   phone?: string | null
   taxId?: string | null
   companyName?: string | null
+  businessActivity?: string | null
   address?: string | null
   city?: string | null
   status?: $Enums.CustomerStatus
@@ -729,6 +756,7 @@ export type CustomerUpdateWithoutLogosInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessActivity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
@@ -747,6 +775,7 @@ export type CustomerUncheckedUpdateWithoutLogosInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessActivity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
@@ -763,6 +792,7 @@ export type CustomerCreateWithoutOrdersInput = {
   phone?: string | null
   taxId?: string | null
   companyName?: string | null
+  businessActivity?: string | null
   address?: string | null
   city?: string | null
   status?: $Enums.CustomerStatus
@@ -781,6 +811,7 @@ export type CustomerUncheckedCreateWithoutOrdersInput = {
   phone?: string | null
   taxId?: string | null
   companyName?: string | null
+  businessActivity?: string | null
   address?: string | null
   city?: string | null
   status?: $Enums.CustomerStatus
@@ -813,6 +844,7 @@ export type CustomerUpdateWithoutOrdersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessActivity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
@@ -831,6 +863,7 @@ export type CustomerUncheckedUpdateWithoutOrdersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessActivity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
@@ -847,6 +880,7 @@ export type CustomerCreateManyOrganizationInput = {
   phone?: string | null
   taxId?: string | null
   companyName?: string | null
+  businessActivity?: string | null
   address?: string | null
   city?: string | null
   status?: $Enums.CustomerStatus
@@ -862,6 +896,7 @@ export type CustomerUpdateWithoutOrganizationInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessActivity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
@@ -879,6 +914,7 @@ export type CustomerUncheckedUpdateWithoutOrganizationInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessActivity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
@@ -896,6 +932,7 @@ export type CustomerUncheckedUpdateManyWithoutOrganizationInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessActivity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
@@ -952,6 +989,7 @@ export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   phone?: boolean
   taxId?: boolean
   companyName?: boolean
+  businessActivity?: boolean
   address?: boolean
   city?: boolean
   status?: boolean
@@ -972,6 +1010,7 @@ export type CustomerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   phone?: boolean
   taxId?: boolean
   companyName?: boolean
+  businessActivity?: boolean
   address?: boolean
   city?: boolean
   status?: boolean
@@ -989,6 +1028,7 @@ export type CustomerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   phone?: boolean
   taxId?: boolean
   companyName?: boolean
+  businessActivity?: boolean
   address?: boolean
   city?: boolean
   status?: boolean
@@ -1006,6 +1046,7 @@ export type CustomerSelectScalar = {
   phone?: boolean
   taxId?: boolean
   companyName?: boolean
+  businessActivity?: boolean
   address?: boolean
   city?: boolean
   status?: boolean
@@ -1014,7 +1055,7 @@ export type CustomerSelectScalar = {
   updatedAt?: boolean
 }
 
-export type CustomerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "name" | "email" | "phone" | "taxId" | "companyName" | "address" | "city" | "status" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["customer"]>
+export type CustomerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "name" | "email" | "phone" | "taxId" | "companyName" | "businessActivity" | "address" | "city" | "status" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["customer"]>
 export type CustomerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   orders?: boolean | Prisma.Customer$ordersArgs<ExtArgs>
@@ -1043,6 +1084,7 @@ export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     phone: string | null
     taxId: string | null
     companyName: string | null
+    businessActivity: string | null
     address: string | null
     city: string | null
     status: $Enums.CustomerStatus
@@ -1482,6 +1524,7 @@ export interface CustomerFieldRefs {
   readonly phone: Prisma.FieldRef<"Customer", 'String'>
   readonly taxId: Prisma.FieldRef<"Customer", 'String'>
   readonly companyName: Prisma.FieldRef<"Customer", 'String'>
+  readonly businessActivity: Prisma.FieldRef<"Customer", 'String'>
   readonly address: Prisma.FieldRef<"Customer", 'String'>
   readonly city: Prisma.FieldRef<"Customer", 'String'>
   readonly status: Prisma.FieldRef<"Customer", 'CustomerStatus'>

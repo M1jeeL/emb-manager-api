@@ -9,8 +9,9 @@ import {
   Min,
 } from 'class-validator';
 
-import { OrderStatus, PaymentStatus } from '../../../generated/prisma/enums.js';
-import { Type } from 'class-transformer';
+import { OrderStatus, PaymentStatus, TaxDocumentType } from '../../../generated/prisma/enums.js';
+import { Transform, Type } from 'class-transformer';
+import { IsBoolean, IsIn } from 'class-validator';
 
 export class OrderQueryDto {
   @IsOptional()
@@ -60,4 +61,19 @@ export class OrderQueryDto {
   @IsOptional()
   @IsDateString()
   promisedTo?: string;
+
+  @IsOptional()
+  @IsEnum(TaxDocumentType)
+  taxDocumentType?: TaxDocumentType;
+
+  /** Plazo de entrega: atrasados, vencen hoy o en los próximos 3 días. */
+  @IsOptional()
+  @IsIn(['overdue', 'today', 'soon'])
+  deadline?: 'overdue' | 'today' | 'soon';
+
+  /** Solo pedidos con boleta/factura aún no emitida. */
+  @IsOptional()
+  @Transform(({ value }) => value === true || value === 'true')
+  @IsBoolean()
+  taxPending?: boolean;
 }

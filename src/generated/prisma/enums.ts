@@ -86,6 +86,15 @@ export const PaymentMethod = {
 export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]
 
 
+export const TaxDocumentType = {
+  NONE: 'NONE',
+  BOLETA: 'BOLETA',
+  FACTURA: 'FACTURA'
+} as const
+
+export type TaxDocumentType = (typeof TaxDocumentType)[keyof typeof TaxDocumentType]
+
+
 export const OrderItemStatus = {
   PENDING: 'PENDING',
   IN_PROGRESS: 'IN_PROGRESS',

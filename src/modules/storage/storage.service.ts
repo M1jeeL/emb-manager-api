@@ -22,7 +22,12 @@ export class StorageService {
     this.bucket = this.configService.getOrThrow('AWS_S3_BUCKET');
   }
 
-  async upload(key: string, file: Buffer, contentType?: string) {
+  async upload(
+    key: string,
+    file: Buffer,
+    contentType?: string,
+    options: { attachmentName?: string } = {},
+  ) {
     await this.s3Client.send(
       new PutObjectCommand({
         Bucket: this.bucket,
@@ -31,6 +36,11 @@ export class StorageService {
         ...(contentType
           ? {
               ContentType: contentType,
+            }
+          : {}),
+        ...(options.attachmentName
+          ? {
+              ContentDisposition: `attachment; filename="${options.attachmentName.replace(/[^a-zA-Z0-9._-]/g, '_')}"`,
             }
           : {}),
       }),

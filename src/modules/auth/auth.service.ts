@@ -17,6 +17,7 @@ import { JwtPayload } from './strategies/jwt.strategy.js';
 @Injectable()
 export class AuthService {
   private readonly refreshLifetimeMs = 30 * 24 * 60 * 60 * 1000;
+  private readonly dummyPasswordHash = bcrypt.hashSync('emb-manager-timing-guard', 12);
   constructor(
     private readonly prisma: PrismaService,
     private readonly jwtService: JwtService,
@@ -123,6 +124,9 @@ export class AuthService {
     });
 
     if (!user || !user.active) {
+      // Compara contra un hash ficticio para que el tiempo de respuesta
+      // no revele si el correo existe.
+      await bcrypt.compare(dto.password, this.dummyPasswordHash);
       throw new UnauthorizedException('Credenciales inválidas');
     }
 
@@ -177,6 +181,14 @@ export class AuthService {
     }
 
     if (existing.revokedAt) {
+      // Carrera benigna: la página se recargó o cerró mientras se renovaba la
+      // sesión y el navegador no alcanzó a guardar el token nuevo. Si el token
+      // fue rotado hace muy poco (existe su reemplazo creado en ese instante),
+      // se emite uno nuevo en lugar de cerrar todas las sesiones.
+      if (await this.isRecentRotation(existing)) {
+        return this.issueReplacement(existing);
+      }
+
       // Reutilizar una credencial rotada invalida todas las sesiones del usuario.
       await this.prisma.refreshToken.updateMany({
         where: { userId: existing.userId, revokedAt: null },
@@ -217,6 +229,74 @@ export class AuthService {
       organizationId: existing.user.organizationId,
       role: existing.user.role,
     } satisfies JwtPayload, { expiresIn: '15m' });
+
+    return {
+      accessToken,
+      refreshToken: replacement.value,
+      user: this.sanitizeUser(existing.user),
+    };
+  }
+
+  /** Ventana en la que reusar un token recién rotado se considera una carrera. */
+  private readonly rotationGraceMs = 60_000;
+
+  private async isRecentRotation(token: {
+    id: string;
+    userId: string;
+    revokedAt: Date | null;
+    expiresAt: Date;
+    user: { active: boolean; organization: { active: boolean } };
+  }) {
+    if (!token.revokedAt) return false;
+    if (Date.now() - token.revokedAt.getTime() > this.rotationGraceMs) return false;
+    if (token.expiresAt <= new Date() || !token.user.active || !token.user.organization.active) {
+      return false;
+    }
+
+    // Una rotación crea el reemplazo en la misma transacción; un cierre de
+    // sesión no crea reemplazo, así que no entra en la gracia.
+    const successor = await this.prisma.refreshToken.findFirst({
+      where: {
+        userId: token.userId,
+        id: { not: token.id },
+        createdAt: {
+          gte: new Date(token.revokedAt.getTime() - 5_000),
+          lte: new Date(token.revokedAt.getTime() + 5_000),
+        },
+      },
+      select: { id: true },
+    });
+
+    return Boolean(successor);
+  }
+
+  private async issueReplacement(existing: {
+    userId: string;
+    user: Parameters<AuthService['sanitizeUser']>[0] & {
+      id: string;
+      organizationId: string;
+      role: UserRole;
+    };
+  }) {
+    const replacement = this.buildRefreshToken(existing.userId);
+
+    await this.prisma.refreshToken.create({
+      data: {
+        id: replacement.id,
+        userId: existing.userId,
+        tokenHash: this.hashToken(replacement.value),
+        expiresAt: replacement.expiresAt,
+      },
+    });
+
+    const accessToken = await this.jwtService.signAsync(
+      {
+        sub: existing.user.id,
+        organizationId: existing.user.organizationId,
+        role: existing.user.role,
+      } satisfies JwtPayload,
+      { expiresIn: '15m' },
+    );
 
     return {
       accessToken,
