@@ -1,4 +1,5 @@
 import {
+  Max,
   IsDecimal,
   IsInt,
   IsOptional,
@@ -27,6 +28,12 @@ export class UpdateLogoVersionDto {
   @IsInt()
   @Min(0)
   stitchCount?: number;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(60)
+  colorCount?: number;
 
   @IsOptional()
   @IsString()

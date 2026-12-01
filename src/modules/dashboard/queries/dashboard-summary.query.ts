@@ -69,6 +69,8 @@ export class DashboardSummaryQuery {
         readyToDeliver: n(actions.ready),
         staleQuotes: n(actions.stale_quotes),
         taxPending: n(actions.tax_pending),
+        missingDetail: n(actions.missing_detail),
+        noDate: n(actions.no_date),
       },
       kpis: {
         onTime: {
@@ -150,6 +152,8 @@ export class DashboardSummaryQuery {
         ready: bigint;
         stale_quotes: bigint;
         tax_pending: bigint;
+        missing_detail: bigint;
+        no_date: bigint;
         quotes_open: bigint;
         quotes_open_amount: string;
       }[]
@@ -178,6 +182,14 @@ export class DashboardSummaryQuery {
             AND o."taxDocumentIssuedAt" IS NULL
             AND o."status" NOT IN ('QUOTE', 'CANCELLED')
         ) AS tax_pending,
+        COUNT(*) FILTER (
+          WHERE o."status" IN ('PENDING', 'IN_PROGRESS', 'READY')
+            AND NOT EXISTS (SELECT 1 FROM "order_items" i WHERE i."orderId" = o."id")
+        ) AS missing_detail,
+        COUNT(*) FILTER (
+          WHERE o."status" IN ('PENDING', 'IN_PROGRESS', 'READY')
+            AND o."promisedAt" IS NULL
+        ) AS no_date,
         COUNT(*) FILTER (WHERE o."status" = 'QUOTE') AS quotes_open,
         COALESCE(SUM(o."total") FILTER (WHERE o."status" = 'QUOTE'), 0)::text AS quotes_open_amount
       FROM "orders" o, t

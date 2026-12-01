@@ -70,6 +70,8 @@ export class LogosService {
         data: {
           logoId: logo.id,
           version: 1,
+          stitchCount: dto.stitchCount,
+          colorCount: dto.colorCount,
         },
       });
 
@@ -130,6 +132,12 @@ export class LogosService {
               orderItemLogos: true,
             },
           },
+          // Versión vigente: puntadas y colores para el precio sugerido.
+          versions: {
+            orderBy: { version: 'desc' },
+            take: 1,
+            select: { version: true, stitchCount: true, colorCount: true },
+          },
         },
       }),
 
@@ -147,6 +155,28 @@ export class LogosService {
         totalPages: Math.ceil(total / limit),
       },
     };
+  }
+
+  async specs(organizationId: string, ids: string[]) {
+    if (ids.length === 0) return [];
+
+    const logos = await this.prisma.logo.findMany({
+      where: { organizationId, id: { in: ids } },
+      select: {
+        id: true,
+        versions: {
+          orderBy: { version: 'desc' },
+          take: 1,
+          select: { stitchCount: true, colorCount: true },
+        },
+      },
+    });
+
+    return logos.map((logo) => ({
+      id: logo.id,
+      stitchCount: logo.versions[0]?.stitchCount ?? null,
+      colorCount: logo.versions[0]?.colorCount ?? null,
+    }));
   }
 
   async findOne(organizationId: string, id: string) {
@@ -206,6 +236,24 @@ export class LogosService {
 
   async update(organizationId: string, id: string, dto: UpdateLogoDto) {
     const existing = await this.getLogoOrThrow(organizationId, id);
+
+    // Puntadas y colores se guardan en la versión vigente del diseño.
+    if (dto.stitchCount !== undefined || dto.colorCount !== undefined) {
+      const latest = await this.prisma.logoVersion.findFirst({
+        where: { logoId: id },
+        orderBy: { version: 'desc' },
+        select: { id: true },
+      });
+      const specs = {
+        ...(dto.stitchCount !== undefined && { stitchCount: dto.stitchCount }),
+        ...(dto.colorCount !== undefined && { colorCount: dto.colorCount }),
+      };
+      if (latest) {
+        await this.prisma.logoVersion.update({ where: { id: latest.id }, data: specs });
+      } else {
+        await this.prisma.logoVersion.create({ data: { logoId: id, version: 1, ...specs } });
+      }
+    }
 
     const name = dto.name !== undefined ? dto.name.trim() : existing.name;
 
@@ -342,6 +390,7 @@ export class LogosService {
               : undefined,
 
           stitchCount: dto.stitchCount,
+          colorCount: dto.colorCount,
 
           notes: dto.notes?.trim(),
         },
@@ -837,6 +886,10 @@ export class LogosService {
 
         ...(dto.stitchCount !== undefined && {
           stitchCount: dto.stitchCount,
+        }),
+
+        ...(dto.colorCount !== undefined && {
+          colorCount: dto.colorCount,
         }),
 
         ...(dto.notes !== undefined && {

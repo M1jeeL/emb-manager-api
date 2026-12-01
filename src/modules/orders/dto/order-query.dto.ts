@@ -87,4 +87,16 @@ export class OrderQueryDto {
   @Transform(({ value }) => value === true || value === 'true')
   @IsBoolean()
   taxPending?: boolean;
+
+  /** Pedidos en curso registrados "sin detalle" (sin prendas todavía). */
+  @IsOptional()
+  @Transform(({ value }) => value === true || value === 'true')
+  @IsBoolean()
+  missingDetail?: boolean;
+
+  /** Pedidos en curso sin fecha de entrega. */
+  @IsOptional()
+  @Transform(({ value }) => value === true || value === 'true')
+  @IsBoolean()
+  noDate?: boolean;
 }

@@ -1,4 +1,7 @@
 import {
+  IsInt,
+  Max,
+  Min,
   IsDecimal,
   IsOptional,
   IsString,
@@ -29,4 +32,18 @@ export class UpdateLogoDto {
       'currentPrice debe ser un valor monetario válido mayor o igual a 0',
   })
   currentPrice?: string;
+
+  /** Puntadas del diseño (se guardan en la versión vigente). */
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(2_000_000)
+  stitchCount?: number;
+
+  /** Cantidad de colores del diseño. */
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(60)
+  colorCount?: number;
 }

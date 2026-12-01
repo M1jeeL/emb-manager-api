@@ -52,6 +52,18 @@ export class LogosController {
     return this.logosService.findAll(user.organizationId, query);
   }
 
+  /** Puntadas y colores vigentes de varios logos (?ids=a,b,c), para el precio sugerido. */
+  @Get('specs')
+  specs(@CurrentUser() user: JwtUser, @Query('ids') ids?: string) {
+    const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const list = (ids ?? '')
+      .split(',')
+      .map((id) => id.trim())
+      .filter((id) => uuid.test(id))
+      .slice(0, 100);
+    return this.logosService.specs(user.organizationId, list);
+  }
+
   @Get(':id')
   findOne(@CurrentUser() user: JwtUser, @Param('id') id: string) {
     return this.logosService.findOne(user.organizationId, id);

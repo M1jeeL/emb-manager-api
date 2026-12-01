@@ -1,6 +1,7 @@
-import { Body, Controller, Get, Patch, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Patch, Put, UseGuards } from '@nestjs/common';
 import { OrganizationService } from './organization.service.js';
 import { UpdateOrganizationDto } from './dto/update-organization.dto.js';
+import { UpdatePricingSettingsDto } from './dto/update-pricing-settings.dto.js';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard.js';
 import { SubscriptionGuard } from '../../common/guards/subscription.guard.js';
 import { RolesGuard } from '../../common/guards/roles.guard.js';
@@ -21,8 +22,26 @@ export class OrganizationController {
     return this.service.getCurrent(user.organizationId);
   }
 
+  /** Costos y tarifas para el precio sugerido (lo usan quienes cotizan). */
+  @Get('pricing')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MANAGER)
+  getPricing(@CurrentUser() user: JwtUser) {
+    return this.service.getPricing(user.organizationId);
+  }
+
+  @Put('pricing')
+  updatePricing(
+    @CurrentUser() user: JwtUser,
+    @Body() dto: UpdatePricingSettingsDto,
+  ) {
+    return this.service.updatePricing(user.organizationId, dto);
+  }
+
   @Patch('current')
-  updateCurrent(@CurrentUser() user: JwtUser, @Body() dto: UpdateOrganizationDto) {
+  updateCurrent(
+    @CurrentUser() user: JwtUser,
+    @Body() dto: UpdateOrganizationDto,
+  ) {
     return this.service.updateCurrent(user.organizationId, dto);
   }
 }

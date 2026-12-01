@@ -31,6 +31,7 @@ export type LogoVersionAvgAggregateOutputType = {
   widthMm: runtime.Decimal | null
   heightMm: runtime.Decimal | null
   stitchCount: number | null
+  colorCount: number | null
 }
 
 export type LogoVersionSumAggregateOutputType = {
@@ -38,6 +39,7 @@ export type LogoVersionSumAggregateOutputType = {
   widthMm: runtime.Decimal | null
   heightMm: runtime.Decimal | null
   stitchCount: number | null
+  colorCount: number | null
 }
 
 export type LogoVersionMinAggregateOutputType = {
@@ -47,6 +49,7 @@ export type LogoVersionMinAggregateOutputType = {
   widthMm: runtime.Decimal | null
   heightMm: runtime.Decimal | null
   stitchCount: number | null
+  colorCount: number | null
   notes: string | null
   createdAt: Date | null
 }
@@ -58,6 +61,7 @@ export type LogoVersionMaxAggregateOutputType = {
   widthMm: runtime.Decimal | null
   heightMm: runtime.Decimal | null
   stitchCount: number | null
+  colorCount: number | null
   notes: string | null
   createdAt: Date | null
 }
@@ -69,6 +73,7 @@ export type LogoVersionCountAggregateOutputType = {
   widthMm: number
   heightMm: number
   stitchCount: number
+  colorCount: number
   notes: number
   createdAt: number
   _all: number
@@ -80,6 +85,7 @@ export type LogoVersionAvgAggregateInputType = {
   widthMm?: true
   heightMm?: true
   stitchCount?: true
+  colorCount?: true
 }
 
 export type LogoVersionSumAggregateInputType = {
@@ -87,6 +93,7 @@ export type LogoVersionSumAggregateInputType = {
   widthMm?: true
   heightMm?: true
   stitchCount?: true
+  colorCount?: true
 }
 
 export type LogoVersionMinAggregateInputType = {
@@ -96,6 +103,7 @@ export type LogoVersionMinAggregateInputType = {
   widthMm?: true
   heightMm?: true
   stitchCount?: true
+  colorCount?: true
   notes?: true
   createdAt?: true
 }
@@ -107,6 +115,7 @@ export type LogoVersionMaxAggregateInputType = {
   widthMm?: true
   heightMm?: true
   stitchCount?: true
+  colorCount?: true
   notes?: true
   createdAt?: true
 }
@@ -118,6 +127,7 @@ export type LogoVersionCountAggregateInputType = {
   widthMm?: true
   heightMm?: true
   stitchCount?: true
+  colorCount?: true
   notes?: true
   createdAt?: true
   _all?: true
@@ -216,6 +226,7 @@ export type LogoVersionGroupByOutputType = {
   widthMm: runtime.Decimal | null
   heightMm: runtime.Decimal | null
   stitchCount: number | null
+  colorCount: number | null
   notes: string | null
   createdAt: Date
   _count: LogoVersionCountAggregateOutputType | null
@@ -250,6 +261,7 @@ export type LogoVersionWhereInput = {
   widthMm?: Prisma.DecimalNullableFilter<"LogoVersion"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   heightMm?: Prisma.DecimalNullableFilter<"LogoVersion"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stitchCount?: Prisma.IntNullableFilter<"LogoVersion"> | number | null
+  colorCount?: Prisma.IntNullableFilter<"LogoVersion"> | number | null
   notes?: Prisma.StringNullableFilter<"LogoVersion"> | string | null
   createdAt?: Prisma.DateTimeFilter<"LogoVersion"> | Date | string
   logo?: Prisma.XOR<Prisma.LogoScalarRelationFilter, Prisma.LogoWhereInput>
@@ -263,6 +275,7 @@ export type LogoVersionOrderByWithRelationInput = {
   widthMm?: Prisma.SortOrderInput | Prisma.SortOrder
   heightMm?: Prisma.SortOrderInput | Prisma.SortOrder
   stitchCount?: Prisma.SortOrderInput | Prisma.SortOrder
+  colorCount?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   logo?: Prisma.LogoOrderByWithRelationInput
@@ -280,6 +293,7 @@ export type LogoVersionWhereUniqueInput = Prisma.AtLeast<{
   widthMm?: Prisma.DecimalNullableFilter<"LogoVersion"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   heightMm?: Prisma.DecimalNullableFilter<"LogoVersion"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stitchCount?: Prisma.IntNullableFilter<"LogoVersion"> | number | null
+  colorCount?: Prisma.IntNullableFilter<"LogoVersion"> | number | null
   notes?: Prisma.StringNullableFilter<"LogoVersion"> | string | null
   createdAt?: Prisma.DateTimeFilter<"LogoVersion"> | Date | string
   logo?: Prisma.XOR<Prisma.LogoScalarRelationFilter, Prisma.LogoWhereInput>
@@ -293,6 +307,7 @@ export type LogoVersionOrderByWithAggregationInput = {
   widthMm?: Prisma.SortOrderInput | Prisma.SortOrder
   heightMm?: Prisma.SortOrderInput | Prisma.SortOrder
   stitchCount?: Prisma.SortOrderInput | Prisma.SortOrder
+  colorCount?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.LogoVersionCountOrderByAggregateInput
@@ -312,6 +327,7 @@ export type LogoVersionScalarWhereWithAggregatesInput = {
   widthMm?: Prisma.DecimalNullableWithAggregatesFilter<"LogoVersion"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   heightMm?: Prisma.DecimalNullableWithAggregatesFilter<"LogoVersion"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stitchCount?: Prisma.IntNullableWithAggregatesFilter<"LogoVersion"> | number | null
+  colorCount?: Prisma.IntNullableWithAggregatesFilter<"LogoVersion"> | number | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"LogoVersion"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"LogoVersion"> | Date | string
 }
@@ -322,6 +338,7 @@ export type LogoVersionCreateInput = {
   widthMm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   heightMm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stitchCount?: number | null
+  colorCount?: number | null
   notes?: string | null
   createdAt?: Date | string
   logo: Prisma.LogoCreateNestedOneWithoutVersionsInput
@@ -335,6 +352,7 @@ export type LogoVersionUncheckedCreateInput = {
   widthMm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   heightMm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stitchCount?: number | null
+  colorCount?: number | null
   notes?: string | null
   createdAt?: Date | string
   files?: Prisma.LogoFileUncheckedCreateNestedManyWithoutLogoVersionInput
@@ -346,6 +364,7 @@ export type LogoVersionUpdateInput = {
   widthMm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   heightMm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stitchCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  colorCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   logo?: Prisma.LogoUpdateOneRequiredWithoutVersionsNestedInput
@@ -359,6 +378,7 @@ export type LogoVersionUncheckedUpdateInput = {
   widthMm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   heightMm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stitchCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  colorCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   files?: Prisma.LogoFileUncheckedUpdateManyWithoutLogoVersionNestedInput
@@ -371,6 +391,7 @@ export type LogoVersionCreateManyInput = {
   widthMm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   heightMm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stitchCount?: number | null
+  colorCount?: number | null
   notes?: string | null
   createdAt?: Date | string
 }
@@ -381,6 +402,7 @@ export type LogoVersionUpdateManyMutationInput = {
   widthMm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   heightMm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stitchCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  colorCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -392,6 +414,7 @@ export type LogoVersionUncheckedUpdateManyInput = {
   widthMm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   heightMm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stitchCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  colorCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -418,6 +441,7 @@ export type LogoVersionCountOrderByAggregateInput = {
   widthMm?: Prisma.SortOrder
   heightMm?: Prisma.SortOrder
   stitchCount?: Prisma.SortOrder
+  colorCount?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -427,6 +451,7 @@ export type LogoVersionAvgOrderByAggregateInput = {
   widthMm?: Prisma.SortOrder
   heightMm?: Prisma.SortOrder
   stitchCount?: Prisma.SortOrder
+  colorCount?: Prisma.SortOrder
 }
 
 export type LogoVersionMaxOrderByAggregateInput = {
@@ -436,6 +461,7 @@ export type LogoVersionMaxOrderByAggregateInput = {
   widthMm?: Prisma.SortOrder
   heightMm?: Prisma.SortOrder
   stitchCount?: Prisma.SortOrder
+  colorCount?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -447,6 +473,7 @@ export type LogoVersionMinOrderByAggregateInput = {
   widthMm?: Prisma.SortOrder
   heightMm?: Prisma.SortOrder
   stitchCount?: Prisma.SortOrder
+  colorCount?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -456,6 +483,7 @@ export type LogoVersionSumOrderByAggregateInput = {
   widthMm?: Prisma.SortOrder
   heightMm?: Prisma.SortOrder
   stitchCount?: Prisma.SortOrder
+  colorCount?: Prisma.SortOrder
 }
 
 export type LogoVersionScalarRelationFilter = {
@@ -533,6 +561,7 @@ export type LogoVersionCreateWithoutLogoInput = {
   widthMm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   heightMm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stitchCount?: number | null
+  colorCount?: number | null
   notes?: string | null
   createdAt?: Date | string
   files?: Prisma.LogoFileCreateNestedManyWithoutLogoVersionInput
@@ -544,6 +573,7 @@ export type LogoVersionUncheckedCreateWithoutLogoInput = {
   widthMm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   heightMm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stitchCount?: number | null
+  colorCount?: number | null
   notes?: string | null
   createdAt?: Date | string
   files?: Prisma.LogoFileUncheckedCreateNestedManyWithoutLogoVersionInput
@@ -585,6 +615,7 @@ export type LogoVersionScalarWhereInput = {
   widthMm?: Prisma.DecimalNullableFilter<"LogoVersion"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   heightMm?: Prisma.DecimalNullableFilter<"LogoVersion"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stitchCount?: Prisma.IntNullableFilter<"LogoVersion"> | number | null
+  colorCount?: Prisma.IntNullableFilter<"LogoVersion"> | number | null
   notes?: Prisma.StringNullableFilter<"LogoVersion"> | string | null
   createdAt?: Prisma.DateTimeFilter<"LogoVersion"> | Date | string
 }
@@ -595,6 +626,7 @@ export type LogoVersionCreateWithoutFilesInput = {
   widthMm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   heightMm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stitchCount?: number | null
+  colorCount?: number | null
   notes?: string | null
   createdAt?: Date | string
   logo: Prisma.LogoCreateNestedOneWithoutVersionsInput
@@ -607,6 +639,7 @@ export type LogoVersionUncheckedCreateWithoutFilesInput = {
   widthMm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   heightMm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stitchCount?: number | null
+  colorCount?: number | null
   notes?: string | null
   createdAt?: Date | string
 }
@@ -633,6 +666,7 @@ export type LogoVersionUpdateWithoutFilesInput = {
   widthMm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   heightMm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stitchCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  colorCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   logo?: Prisma.LogoUpdateOneRequiredWithoutVersionsNestedInput
@@ -645,6 +679,7 @@ export type LogoVersionUncheckedUpdateWithoutFilesInput = {
   widthMm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   heightMm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stitchCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  colorCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -655,6 +690,7 @@ export type LogoVersionCreateManyLogoInput = {
   widthMm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   heightMm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stitchCount?: number | null
+  colorCount?: number | null
   notes?: string | null
   createdAt?: Date | string
 }
@@ -665,6 +701,7 @@ export type LogoVersionUpdateWithoutLogoInput = {
   widthMm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   heightMm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stitchCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  colorCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   files?: Prisma.LogoFileUpdateManyWithoutLogoVersionNestedInput
@@ -676,6 +713,7 @@ export type LogoVersionUncheckedUpdateWithoutLogoInput = {
   widthMm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   heightMm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stitchCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  colorCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   files?: Prisma.LogoFileUncheckedUpdateManyWithoutLogoVersionNestedInput
@@ -687,6 +725,7 @@ export type LogoVersionUncheckedUpdateManyWithoutLogoInput = {
   widthMm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   heightMm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stitchCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  colorCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -729,6 +768,7 @@ export type LogoVersionSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   widthMm?: boolean
   heightMm?: boolean
   stitchCount?: boolean
+  colorCount?: boolean
   notes?: boolean
   createdAt?: boolean
   logo?: boolean | Prisma.LogoDefaultArgs<ExtArgs>
@@ -743,6 +783,7 @@ export type LogoVersionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   widthMm?: boolean
   heightMm?: boolean
   stitchCount?: boolean
+  colorCount?: boolean
   notes?: boolean
   createdAt?: boolean
   logo?: boolean | Prisma.LogoDefaultArgs<ExtArgs>
@@ -755,6 +796,7 @@ export type LogoVersionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   widthMm?: boolean
   heightMm?: boolean
   stitchCount?: boolean
+  colorCount?: boolean
   notes?: boolean
   createdAt?: boolean
   logo?: boolean | Prisma.LogoDefaultArgs<ExtArgs>
@@ -767,11 +809,12 @@ export type LogoVersionSelectScalar = {
   widthMm?: boolean
   heightMm?: boolean
   stitchCount?: boolean
+  colorCount?: boolean
   notes?: boolean
   createdAt?: boolean
 }
 
-export type LogoVersionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "logoId" | "version" | "widthMm" | "heightMm" | "stitchCount" | "notes" | "createdAt", ExtArgs["result"]["logoVersion"]>
+export type LogoVersionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "logoId" | "version" | "widthMm" | "heightMm" | "stitchCount" | "colorCount" | "notes" | "createdAt", ExtArgs["result"]["logoVersion"]>
 export type LogoVersionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   logo?: boolean | Prisma.LogoDefaultArgs<ExtArgs>
   files?: boolean | Prisma.LogoVersion$filesArgs<ExtArgs>
@@ -797,6 +840,7 @@ export type $LogoVersionPayload<ExtArgs extends runtime.Types.Extensions.Interna
     widthMm: runtime.Decimal | null
     heightMm: runtime.Decimal | null
     stitchCount: number | null
+    colorCount: number | null
     notes: string | null
     createdAt: Date
   }, ExtArgs["result"]["logoVersion"]>
@@ -1230,6 +1274,7 @@ export interface LogoVersionFieldRefs {
   readonly widthMm: Prisma.FieldRef<"LogoVersion", 'Decimal'>
   readonly heightMm: Prisma.FieldRef<"LogoVersion", 'Decimal'>
   readonly stitchCount: Prisma.FieldRef<"LogoVersion", 'Int'>
+  readonly colorCount: Prisma.FieldRef<"LogoVersion", 'Int'>
   readonly notes: Prisma.FieldRef<"LogoVersion", 'String'>
   readonly createdAt: Prisma.FieldRef<"LogoVersion", 'DateTime'>
 }

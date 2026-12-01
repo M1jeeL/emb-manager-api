@@ -468,6 +468,20 @@ export class OrdersService {
 
       ...(query.deadline && this.deadlineFilter(query.deadline)),
 
+      ...(query.missingDetail && {
+        items: { none: {} },
+        status: {
+          in: [OrderStatus.PENDING, OrderStatus.IN_PROGRESS, OrderStatus.READY],
+        },
+      }),
+
+      ...(query.noDate && {
+        promisedAt: null,
+        status: {
+          in: [OrderStatus.PENDING, OrderStatus.IN_PROGRESS, OrderStatus.READY],
+        },
+      }),
+
       ...(query.taxPending && {
         taxDocumentType: { not: TaxDocumentType.NONE },
         taxDocumentIssuedAt: null,
@@ -1406,7 +1420,11 @@ export class OrdersService {
     const todayLocal = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago' }).format(new Date());
     const today = new Date(`${todayLocal}T00:00:00.000Z`);
 
-    const [byStatus, taxPending, overdue] = await Promise.all([
+    const active = {
+      in: [OrderStatus.PENDING, OrderStatus.IN_PROGRESS, OrderStatus.READY],
+    };
+
+    const [byStatus, taxPending, overdue, missingDetail, noDate] = await Promise.all([
       this.prisma.order.groupBy({
         by: ['status'],
         where: { organizationId },
@@ -1427,6 +1445,12 @@ export class OrdersService {
           promisedAt: { lt: today },
         },
       }),
+      this.prisma.order.count({
+        where: { organizationId, status: active, items: { none: {} } },
+      }),
+      this.prisma.order.count({
+        where: { organizationId, status: active, promisedAt: null },
+      }),
     ]);
 
     const status = Object.fromEntries(
@@ -1441,6 +1465,8 @@ export class OrdersService {
       ALL: Object.values(status).reduce((sum, value) => sum + value, 0),
       TAX_PENDING: taxPending,
       OVERDUE: overdue,
+      MISSING_DETAIL: missingDetail,
+      NO_DATE: noDate,
     };
   }
 

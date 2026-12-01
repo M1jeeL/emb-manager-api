@@ -144,6 +144,10 @@ model Organization {
   // Se incrementa de forma atómica desde el servicio.
   orderSequence Int @default(1000)
 
+  // Costos del taller y tarifas para el precio sugerido de bordados
+  // (ver PricingSettings en el módulo organization).
+  pricingSettings Json?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -433,6 +437,8 @@ model LogoVersion {
   heightMm Decimal? @db.Decimal(10, 2)
 
   stitchCount Int?
+  // Cantidad de colores (cambios de hilo) del diseño.
+  colorCount  Int?
 
   notes String?
 

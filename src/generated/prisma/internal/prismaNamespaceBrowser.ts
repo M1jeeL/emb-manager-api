@@ -104,6 +104,7 @@ export const OrganizationScalarFieldEnum = {
   country: 'country',
   active: 'active',
   orderSequence: 'orderSequence',
+  pricingSettings: 'pricingSettings',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -243,6 +244,7 @@ export const LogoVersionScalarFieldEnum = {
   widthMm: 'widthMm',
   heightMm: 'heightMm',
   stitchCount: 'stitchCount',
+  colorCount: 'colorCount',
   notes: 'notes',
   createdAt: 'createdAt'
 } as const
@@ -494,14 +496,6 @@ export const QueryMode = {
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
 export const JsonNullValueFilter = {
   DbNull: DbNull,
   JsonNull: JsonNull,
@@ -509,4 +503,12 @@ export const JsonNullValueFilter = {
 } as const
 
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

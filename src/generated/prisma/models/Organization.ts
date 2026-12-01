@@ -78,6 +78,7 @@ export type OrganizationCountAggregateOutputType = {
   country: number
   active: number
   orderSequence: number
+  pricingSettings: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -136,6 +137,7 @@ export type OrganizationCountAggregateInputType = {
   country?: true
   active?: true
   orderSequence?: true
+  pricingSettings?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -239,6 +241,7 @@ export type OrganizationGroupByOutputType = {
   country: string
   active: boolean
   orderSequence: number
+  pricingSettings: runtime.JsonValue | null
   createdAt: Date
   updatedAt: Date
   _count: OrganizationCountAggregateOutputType | null
@@ -278,6 +281,7 @@ export type OrganizationWhereInput = {
   country?: Prisma.StringFilter<"Organization"> | string
   active?: Prisma.BoolFilter<"Organization"> | boolean
   orderSequence?: Prisma.IntFilter<"Organization"> | number
+  pricingSettings?: Prisma.JsonNullableFilter<"Organization">
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   users?: Prisma.UserListRelationFilter
@@ -304,6 +308,7 @@ export type OrganizationOrderByWithRelationInput = {
   country?: Prisma.SortOrder
   active?: Prisma.SortOrder
   orderSequence?: Prisma.SortOrder
+  pricingSettings?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   users?: Prisma.UserOrderByRelationAggregateInput
@@ -333,6 +338,7 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   country?: Prisma.StringFilter<"Organization"> | string
   active?: Prisma.BoolFilter<"Organization"> | boolean
   orderSequence?: Prisma.IntFilter<"Organization"> | number
+  pricingSettings?: Prisma.JsonNullableFilter<"Organization">
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   users?: Prisma.UserListRelationFilter
@@ -359,6 +365,7 @@ export type OrganizationOrderByWithAggregationInput = {
   country?: Prisma.SortOrder
   active?: Prisma.SortOrder
   orderSequence?: Prisma.SortOrder
+  pricingSettings?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.OrganizationCountOrderByAggregateInput
@@ -383,6 +390,7 @@ export type OrganizationScalarWhereWithAggregatesInput = {
   country?: Prisma.StringWithAggregatesFilter<"Organization"> | string
   active?: Prisma.BoolWithAggregatesFilter<"Organization"> | boolean
   orderSequence?: Prisma.IntWithAggregatesFilter<"Organization"> | number
+  pricingSettings?: Prisma.JsonNullableWithAggregatesFilter<"Organization">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Organization"> | Date | string
 }
@@ -399,6 +407,7 @@ export type OrganizationCreateInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
@@ -425,6 +434,7 @@ export type OrganizationUncheckedCreateInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
@@ -451,6 +461,7 @@ export type OrganizationUpdateInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
@@ -477,6 +488,7 @@ export type OrganizationUncheckedUpdateInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -503,6 +515,7 @@ export type OrganizationCreateManyInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -519,6 +532,7 @@ export type OrganizationUpdateManyMutationInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -535,6 +549,7 @@ export type OrganizationUncheckedUpdateManyInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -551,6 +566,7 @@ export type OrganizationCountOrderByAggregateInput = {
   country?: Prisma.SortOrder
   active?: Prisma.SortOrder
   orderSequence?: Prisma.SortOrder
+  pricingSettings?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -776,6 +792,7 @@ export type OrganizationCreateWithoutUsersInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   employees?: Prisma.EmployeeCreateNestedManyWithoutOrganizationInput
@@ -801,6 +818,7 @@ export type OrganizationUncheckedCreateWithoutUsersInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   employees?: Prisma.EmployeeUncheckedCreateNestedManyWithoutOrganizationInput
@@ -842,6 +860,7 @@ export type OrganizationUpdateWithoutUsersInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employees?: Prisma.EmployeeUpdateManyWithoutOrganizationNestedInput
@@ -867,6 +886,7 @@ export type OrganizationUncheckedUpdateWithoutUsersInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employees?: Prisma.EmployeeUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -892,6 +912,7 @@ export type OrganizationCreateWithoutEmployeesInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
@@ -917,6 +938,7 @@ export type OrganizationUncheckedCreateWithoutEmployeesInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
@@ -958,6 +980,7 @@ export type OrganizationUpdateWithoutEmployeesInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
@@ -983,6 +1006,7 @@ export type OrganizationUncheckedUpdateWithoutEmployeesInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1008,6 +1032,7 @@ export type OrganizationCreateWithoutMachinesInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
@@ -1033,6 +1058,7 @@ export type OrganizationUncheckedCreateWithoutMachinesInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1074,6 +1100,7 @@ export type OrganizationUpdateWithoutMachinesInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
@@ -1099,6 +1126,7 @@ export type OrganizationUncheckedUpdateWithoutMachinesInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1124,6 +1152,7 @@ export type OrganizationCreateWithoutCustomersInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
@@ -1149,6 +1178,7 @@ export type OrganizationUncheckedCreateWithoutCustomersInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1190,6 +1220,7 @@ export type OrganizationUpdateWithoutCustomersInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
@@ -1215,6 +1246,7 @@ export type OrganizationUncheckedUpdateWithoutCustomersInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1240,6 +1272,7 @@ export type OrganizationCreateWithoutGarmentsInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
@@ -1265,6 +1298,7 @@ export type OrganizationUncheckedCreateWithoutGarmentsInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1306,6 +1340,7 @@ export type OrganizationUpdateWithoutGarmentsInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
@@ -1331,6 +1366,7 @@ export type OrganizationUncheckedUpdateWithoutGarmentsInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1356,6 +1392,7 @@ export type OrganizationCreateWithoutLogosInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
@@ -1381,6 +1418,7 @@ export type OrganizationUncheckedCreateWithoutLogosInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1422,6 +1460,7 @@ export type OrganizationUpdateWithoutLogosInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
@@ -1447,6 +1486,7 @@ export type OrganizationUncheckedUpdateWithoutLogosInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1472,6 +1512,7 @@ export type OrganizationCreateWithoutOrdersInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
@@ -1497,6 +1538,7 @@ export type OrganizationUncheckedCreateWithoutOrdersInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1538,6 +1580,7 @@ export type OrganizationUpdateWithoutOrdersInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
@@ -1563,6 +1606,7 @@ export type OrganizationUncheckedUpdateWithoutOrdersInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1588,6 +1632,7 @@ export type OrganizationCreateWithoutAuditLogsInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
@@ -1613,6 +1658,7 @@ export type OrganizationUncheckedCreateWithoutAuditLogsInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1654,6 +1700,7 @@ export type OrganizationUpdateWithoutAuditLogsInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
@@ -1679,6 +1726,7 @@ export type OrganizationUncheckedUpdateWithoutAuditLogsInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1704,6 +1752,7 @@ export type OrganizationCreateWithoutSubscriptionInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
@@ -1729,6 +1778,7 @@ export type OrganizationUncheckedCreateWithoutSubscriptionInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1770,6 +1820,7 @@ export type OrganizationUpdateWithoutSubscriptionInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
@@ -1795,6 +1846,7 @@ export type OrganizationUncheckedUpdateWithoutSubscriptionInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1820,6 +1872,7 @@ export type OrganizationCreateWithoutBillingEventsInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
@@ -1845,6 +1898,7 @@ export type OrganizationUncheckedCreateWithoutBillingEventsInput = {
   country?: string
   active?: boolean
   orderSequence?: number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1886,6 +1940,7 @@ export type OrganizationUpdateWithoutBillingEventsInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
@@ -1911,6 +1966,7 @@ export type OrganizationUncheckedUpdateWithoutBillingEventsInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orderSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  pricingSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2039,6 +2095,7 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   country?: boolean
   active?: boolean
   orderSequence?: boolean
+  pricingSettings?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   users?: boolean | Prisma.Organization$usersArgs<ExtArgs>
@@ -2066,6 +2123,7 @@ export type OrganizationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   country?: boolean
   active?: boolean
   orderSequence?: boolean
+  pricingSettings?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["organization"]>
@@ -2082,6 +2140,7 @@ export type OrganizationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   country?: boolean
   active?: boolean
   orderSequence?: boolean
+  pricingSettings?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["organization"]>
@@ -2098,11 +2157,12 @@ export type OrganizationSelectScalar = {
   country?: boolean
   active?: boolean
   orderSequence?: boolean
+  pricingSettings?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "taxId" | "email" | "phone" | "address" | "city" | "country" | "active" | "orderSequence" | "createdAt" | "updatedAt", ExtArgs["result"]["organization"]>
+export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "taxId" | "email" | "phone" | "address" | "city" | "country" | "active" | "orderSequence" | "pricingSettings" | "createdAt" | "updatedAt", ExtArgs["result"]["organization"]>
 export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | Prisma.Organization$usersArgs<ExtArgs>
   employees?: boolean | Prisma.Organization$employeesArgs<ExtArgs>
@@ -2145,6 +2205,7 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     country: string
     active: boolean
     orderSequence: number
+    pricingSettings: runtime.JsonValue | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["organization"]>
@@ -2591,6 +2652,7 @@ export interface OrganizationFieldRefs {
   readonly country: Prisma.FieldRef<"Organization", 'String'>
   readonly active: Prisma.FieldRef<"Organization", 'Boolean'>
   readonly orderSequence: Prisma.FieldRef<"Organization", 'Int'>
+  readonly pricingSettings: Prisma.FieldRef<"Organization", 'Json'>
   readonly createdAt: Prisma.FieldRef<"Organization", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Organization", 'DateTime'>
 }
