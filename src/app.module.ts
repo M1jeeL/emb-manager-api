@@ -15,6 +15,7 @@ import { ProductionsModule } from './modules/productions/productions.module';
 import { PaymentsModule } from './modules/payments/payments.module';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { OrganizationModule } from './modules/organization/organization.module.js';
+import { BillingModule } from './modules/billing/billing.module.js';
 
 @Global()
 @Module({
@@ -34,6 +35,7 @@ import { OrganizationModule } from './modules/organization/organization.module.j
     PaymentsModule,
     DashboardModule,
     OrganizationModule,
+    BillingModule,
   ],
   controllers: [AppController],
   providers: [AppService, PrismaService],

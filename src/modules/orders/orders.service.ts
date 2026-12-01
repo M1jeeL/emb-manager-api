@@ -12,6 +12,7 @@ import {
   PaymentStatus,
   ProductionJobStatus,
   TaxDocumentType,
+  OrderItemStatus,
 } from '../../generated/prisma/enums.js';
 
 import { Prisma } from '../../generated/prisma/client.js';
@@ -457,6 +458,14 @@ export class OrdersService {
         taxDocumentType: query.taxDocumentType,
       }),
 
+      ...(query.statusGroup === 'active' && {
+        status: {
+          in: [OrderStatus.PENDING, OrderStatus.IN_PROGRESS, OrderStatus.READY],
+        },
+      }),
+
+      ...(query.search?.trim() && this.searchFilter(query.search.trim())),
+
       ...(query.deadline && this.deadlineFilter(query.deadline)),
 
       ...(query.taxPending && {
@@ -500,14 +509,14 @@ export class OrdersService {
 
         select: this.orderListSelect,
 
-        orderBy: [
-          {
-            orderedAt: 'desc',
-          },
-          {
-            orderNumber: 'desc',
-          },
-        ],
+        // En curso: lo más urgente primero (fecha de entrega, sin fecha al final).
+        orderBy:
+          query.statusGroup === 'active' || query.deadline
+            ? [
+                { promisedAt: { sort: 'asc', nulls: 'last' } },
+                { orderNumber: 'desc' },
+              ]
+            : [{ orderedAt: 'desc' }, { orderNumber: 'desc' }],
 
         skip,
         take: limit,
@@ -740,6 +749,44 @@ export class OrdersService {
 
       const deliveredAt =
         dto.status === OrderStatus.DELIVERED ? new Date() : order.deliveredAt;
+
+      // Marcar el pedido como listo cierra los trabajos que quedaron abiertos,
+      // para no tener que finalizarlos uno por uno.
+      if (dto.status === OrderStatus.READY) {
+        const now = new Date();
+        const openJobs = await tx.productionJob.findMany({
+          where: {
+            orderId: order.id,
+            status: {
+              in: [
+                ProductionJobStatus.PENDING,
+                ProductionJobStatus.IN_PROGRESS,
+                ProductionJobStatus.PAUSED,
+              ],
+            },
+          },
+          select: { id: true, startedAt: true },
+        });
+
+        for (const job of openJobs) {
+          await tx.productionJob.update({
+            where: { id: job.id },
+            data: {
+              status: ProductionJobStatus.COMPLETED,
+              startedAt: job.startedAt ?? now,
+              completedAt: now,
+            },
+          });
+        }
+
+        await tx.orderItem.updateMany({
+          where: {
+            orderId: order.id,
+            status: { in: [OrderItemStatus.PENDING, OrderItemStatus.IN_PROGRESS] },
+          },
+          data: { status: OrderItemStatus.READY },
+        });
+      }
 
       await tx.order.update({
         where: {
@@ -1337,6 +1384,64 @@ export class OrdersService {
     }, this.writeTransactionOptions);
 
     return this.findOne(organizationId, id);
+  }
+
+  private searchFilter(term: string): Prisma.OrderWhereInput {
+    const number = /^#?\d+$/.test(term) ? Number(term.replace('#', '')) : null;
+
+    return {
+      OR: [
+        ...(number !== null && Number.isSafeInteger(number) ? [{ orderNumber: number }] : []),
+        { customer: { name: { contains: term, mode: 'insensitive' } } },
+        { customer: { companyName: { contains: term, mode: 'insensitive' } } },
+      ],
+    };
+  }
+
+  // ============================================================
+  // COUNTS (pestañas de la lista de pedidos)
+  // ============================================================
+
+  async counts(organizationId: string) {
+    const todayLocal = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago' }).format(new Date());
+    const today = new Date(`${todayLocal}T00:00:00.000Z`);
+
+    const [byStatus, taxPending, overdue] = await Promise.all([
+      this.prisma.order.groupBy({
+        by: ['status'],
+        where: { organizationId },
+        _count: { _all: true },
+      }),
+      this.prisma.order.count({
+        where: {
+          organizationId,
+          taxDocumentType: { not: TaxDocumentType.NONE },
+          taxDocumentIssuedAt: null,
+          status: { notIn: [OrderStatus.QUOTE, OrderStatus.CANCELLED] },
+        },
+      }),
+      this.prisma.order.count({
+        where: {
+          organizationId,
+          status: { in: [OrderStatus.PENDING, OrderStatus.IN_PROGRESS, OrderStatus.READY] },
+          promisedAt: { lt: today },
+        },
+      }),
+    ]);
+
+    const status = Object.fromEntries(
+      Object.values(OrderStatus).map((value) => [value, 0]),
+    ) as Record<OrderStatus, number>;
+
+    for (const row of byStatus) status[row.status] = row._count._all;
+
+    return {
+      ...status,
+      ACTIVE: status.PENDING + status.IN_PROGRESS + status.READY,
+      ALL: Object.values(status).reduce((sum, value) => sum + value, 0),
+      TAX_PENDING: taxPending,
+      OVERDUE: overdue,
+    };
   }
 
   /**

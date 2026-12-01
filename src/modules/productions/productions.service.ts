@@ -363,6 +363,16 @@ export class ProductionsService {
           );
         }
 
+        // Si no se indicó, se asigna la única máquina activa y el bordador
+        // vinculado al usuario (o el único activo), para no tener que elegir.
+        const machineId =
+          dto.machineId ?? (await this.defaultMachineId(tx, organizationId));
+        const employeeId =
+          dto.employeeId ??
+          (await this.defaultEmployeeId(tx, organizationId, userId));
+        const startNow = dto.start === true;
+        const startedAt = startNow ? new Date() : null;
+
         // --------------------------------------------------------
         // GET EXISTING PRODUCTION IN ONE QUERY
         // --------------------------------------------------------
@@ -410,6 +420,7 @@ export class ProductionsService {
           employeeId: string | null;
           quantity: number;
           status: ProductionJobStatus;
+          startedAt: Date | null;
           notes: string | null | undefined;
         }> = [];
 
@@ -443,12 +454,15 @@ export class ProductionsService {
                 orderItemId: item.id,
                 orderItemLogoId: logo.id,
 
-                machineId: dto.machineId ?? null,
-                employeeId: dto.employeeId ?? null,
+                machineId,
+                employeeId,
 
                 quantity: availableQuantity,
 
-                status: ProductionJobStatus.PENDING,
+                status: startNow
+                  ? ProductionJobStatus.IN_PROGRESS
+                  : ProductionJobStatus.PENDING,
+                startedAt,
 
                 notes: this.cleanOptionalString(dto.notes),
               });
@@ -483,12 +497,15 @@ export class ProductionsService {
             orderItemId: item.id,
             orderItemLogoId: null,
 
-            machineId: dto.machineId ?? null,
-            employeeId: dto.employeeId ?? null,
+            machineId,
+            employeeId,
 
             quantity: availableQuantity,
 
-            status: ProductionJobStatus.PENDING,
+            status: startNow
+              ? ProductionJobStatus.IN_PROGRESS
+              : ProductionJobStatus.PENDING,
+            startedAt,
 
             notes: this.cleanOptionalString(dto.notes),
           });
@@ -1522,6 +1539,42 @@ export class ProductionsService {
     if (!logo) {
       throw new NotFoundException('El logo del item no fue encontrado');
     }
+  }
+
+  /** Única máquina activa del taller, o null si hay varias o ninguna. */
+  private async defaultMachineId(
+    tx: Prisma.TransactionClient,
+    organizationId: string,
+  ): Promise<string | null> {
+    const machines = await tx.machine.findMany({
+      where: { organizationId, status: MachineStatus.ACTIVE },
+      select: { id: true },
+      take: 2,
+    });
+
+    return machines.length === 1 ? machines[0].id : null;
+  }
+
+  /** Bordador vinculado al usuario; si no hay, el único activo; si no, null. */
+  private async defaultEmployeeId(
+    tx: Prisma.TransactionClient,
+    organizationId: string,
+    userId: string,
+  ): Promise<string | null> {
+    const own = await tx.employee.findFirst({
+      where: { organizationId, userId, status: EmployeeStatus.ACTIVE },
+      select: { id: true },
+    });
+
+    if (own) return own.id;
+
+    const employees = await tx.employee.findMany({
+      where: { organizationId, status: EmployeeStatus.ACTIVE },
+      select: { id: true },
+      take: 2,
+    });
+
+    return employees.length === 1 ? employees[0].id : null;
   }
 
   private async ensureAvailableMachine(

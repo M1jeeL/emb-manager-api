@@ -11,7 +11,7 @@ import {
 
 import { OrderStatus, PaymentStatus, TaxDocumentType } from '../../../generated/prisma/enums.js';
 import { Transform, Type } from 'class-transformer';
-import { IsBoolean, IsIn } from 'class-validator';
+import { IsBoolean, IsIn, IsString, MaxLength } from 'class-validator';
 
 export class OrderQueryDto {
   @IsOptional()
@@ -65,6 +65,17 @@ export class OrderQueryDto {
   @IsOptional()
   @IsEnum(TaxDocumentType)
   taxDocumentType?: TaxDocumentType;
+
+  /** Busca por número de pedido o por nombre/empresa del cliente. */
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  search?: string;
+
+  /** active = pendientes, en producción y listos (ordenados por fecha de entrega). */
+  @IsOptional()
+  @IsIn(['active'])
+  statusGroup?: 'active';
 
   /** Plazo de entrega: atrasados, vencen hoy o en los próximos 3 días. */
   @IsOptional()

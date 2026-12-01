@@ -44,6 +44,12 @@ export class OrdersController {
     return this.ordersService.create(user.organizationId, user.userId, dto);
   }
 
+  /** Cantidades por estado para las pestañas de la lista. */
+  @Get('counts')
+  counts(@CurrentUser() user: JwtUser) {
+    return this.ordersService.counts(user.organizationId);
+  }
+
   @Get()
   findAll(@CurrentUser() user: JwtUser, @Query() query: OrderQueryDto) {
     return this.ordersService.findAll(user.organizationId, query);
